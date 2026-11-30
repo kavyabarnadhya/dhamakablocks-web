@@ -3,7 +3,9 @@
 Generated: 2026-11-30 (weekly job). Source: Google Search Console, property `sc-domain:dhamakablocks.com`, read-only pull.
 Windows: last 28 days (2026-11-01 to 2026-11-28) and last 3 months (2026-08-29 to 2026-11-28). Rolling windows that overlap previous editions; do not read window-over-window deltas as weekly growth. GSC data lags 2-3 days. Total-impression cards display rounded values (10.9k, 5.1k); page-table sums (11,142 / 5,221) run higher because one query can count impressions on several pages.
 
-Owner rule (set 2026-10-19): steering applies to NEW topics only. Do not propose edits to existing published posts. (Note: an edit-approval flow via batch PRs was introduced during the week of Nov 24-30; see "How the routine should use this".)
+Google ranking update in these windows: the November 2026 core update rolled out 2026-11-10 to 2026-11-24 (Search Status Dashboard, Ranking). Both windows below include it, so do not read changes in them as the effect of our edits. The first clean 28-day window starts about 2026-11-27 and will be in the digest from about 2026-12-28.
+
+Owner rule (changed 2026-11-25): steering applies to new topics AND to edits of existing published posts (the 2026-10-19 "new topics only" rule is lifted). Edits are proposed as `type: "edit"` queue entries and approved like any batch entry.
 
 ## Totals
 
@@ -76,10 +78,9 @@ Patterns: (a) "block blast" comparison intent drives nearly all clicks; (b) "no 
 
 ## How the routine should use this
 
-- Prefer new topics in clusters 1-3 (comparison, India, honest no-ads angle).
+- Highest expected gain first: page edits on high-impression, low-CTR page-1 pages (blockudoku-vs, woodoku-vs, high-score-when-stuck, before-bed, best-offline, tetris-vs, common-mistakes) and on block-blast-alternatives' main queries; then new topics in clusters 1-3 (comparison, India, honest no-ads angle).
 - Do not propose new topics in the wellness cluster (6) unless a rising query appears above.
 - Never claim Dhamaka Blocks is ad-free or "small size" without measurement.
-- Do not propose edits to existing published posts (owner rule, 2026-10-19). Note: an edit-approval flow via batch PRs now exists (first batch PR #164 merged 2026-11-26; batch PR #174 on 2026-11-30) - edits ride that flow, not this digest's new-topic steering.
 - Diwali: event ended Nov 11 and demand decayed; do not propose Diwali or seasonal-festival topics from this data.
-- Queue gate is live and TIGHTENED (PR #149 merged 2026-11-13; PR #153 merged 2026-11-17): every proposal must quote first-party evidence with at least one real click on a matching row - the "thin" and exploratory/none-observed pathways are removed. The routine also consumes an automated digest (`dhamaka-seo-data`, latest seen generated 2026-11-30); this file remains the human-readable weekly source.
+- Queue gate (changed 2026-11-25): every proposal still quotes first-party evidence from this digest (source, date, window, rows, including a zero result), with an honest label - `observed` (a matching row with a click), `impressions-only` (a matching row with impressions) or `unproven` (no match; competitor-gap, web-search or AI-question research required). The weaker two carry a review date. See .jules/content-style.md.
 - If this file is missing or older than 10 days, say so in the PR body and fall back to the normal topic-selection rules.
