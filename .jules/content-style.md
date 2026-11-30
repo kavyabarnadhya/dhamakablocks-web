@@ -263,7 +263,7 @@ batches, and the owner approves a batch by merging it:
    For each remaining PR: if it is behind `main`, merge `main` into it (never
    rebase or force-push). That changes its head, so wait for checks on the new
    head and run the whole self-merge gate on it again, including a fresh
-   independent review, and use the new head's sha with `--match-head-commit`.
+   independent review, and use the new head's sha as the merge `sha`.
    The weekly cap and the `automerge.json` pause switch apply as usual. If a PR
    fails because of something only the owner can fix (a script, workflow or
    rule), leave it open, do not open a duplicate, and list it in the run report
@@ -362,21 +362,22 @@ remove FAQ items or sections that earn impressions unless the entry says so.
 Claude Code cloud sessions refuse GitHub GraphQL, so gh porcelain (`gh pr
 list`, `gh pr view`, `gh pr create`, `gh pr diff`, `gh pr comment`, `gh pr
 merge`) fails, and `gh auth status` reports "The token in GH_TOKEN is invalid"
-even when REST calls work. Use only `gh api` (REST). With
-`R=kavyabarnadhya/dhamakablocks-web`:
-- Check access: `gh api repos/$R --jq .full_name`. Do not use `gh auth
+even when REST calls work. Use only `gh api` (REST). Each
+command names the repo in full, because shell variables may not persist
+between commands:
+- Check access: `gh api repos/kavyabarnadhya/dhamakablocks-web --jq .full_name`. Do not use `gh auth
   status`. Stop and report only if this call fails.
-- Open PRs on a branch: `gh api "repos/$R/pulls?state=open&head=kavyabarnadhya:<branch>" --jq '.[].number'`.
-- Open a PR after pushing its branch: `gh api repos/$R/pulls -f title='<title>'
+- Open PRs on a branch: `gh api "repos/kavyabarnadhya/dhamakablocks-web/pulls?state=open&head=kavyabarnadhya:<branch>" --jq '.[].number'`.
+- Open a PR after pushing its branch: `gh api repos/kavyabarnadhya/dhamakablocks-web/pulls -f title='<title>'
   -f head='<branch>' -f base=main -F body=@<file> --jq .number` (prints the
   PR number).
-- A PR's diff: `gh api repos/$R/pulls/<n> -H "Accept: application/vnd.github.diff"`.
-- A PR's head commit: `gh api repos/$R/pulls/<n> --jq .head.sha`.
-- Check runs on a commit: `gh api "repos/$R/commits/<sha>/check-runs?per_page=100" --jq '.check_runs[] | [.name,.status,.conclusion] | @tsv'`.
-- Comment on a PR: `gh api repos/$R/issues/<n>/comments -F body=@<file>`.
+- A PR's diff: `gh api repos/kavyabarnadhya/dhamakablocks-web/pulls/<n> -H "Accept: application/vnd.github.diff"`.
+- A PR's head commit: `gh api repos/kavyabarnadhya/dhamakablocks-web/pulls/<n> --jq .head.sha`.
+- Check runs on a commit: `gh api "repos/kavyabarnadhya/dhamakablocks-web/commits/<sha>/check-runs?per_page=100" --jq '.check_runs[] | [.name,.status,.conclusion] | @tsv'`.
+- Comment on a PR: `gh api repos/kavyabarnadhya/dhamakablocks-web/issues/<n>/comments -F body=@<file>`.
 - Merge, pinned to the reviewed head (GitHub refuses if the head moved):
-  `gh api -X PUT repos/$R/pulls/<n>/merge -f merge_method=merge -f sha=<reviewed sha>`.
-- PRs merged recently: `gh api "repos/$R/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100"`,
+  `gh api -X PUT repos/kavyabarnadhya/dhamakablocks-web/pulls/<n>/merge -f merge_method=merge -f sha=<reviewed sha>`.
+- PRs merged recently: `gh api "repos/kavyabarnadhya/dhamakablocks-web/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100"`,
   using each PR's `merged_at` and `head.ref`.
 Never write a PR list or an approval file by hand.
 

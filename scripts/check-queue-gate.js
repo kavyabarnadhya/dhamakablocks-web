@@ -404,8 +404,9 @@ function fetchBatchPrs(run, repo = GITHUB_REPO, maxPages = 10) {
       // The list endpoint has no merged_by; the single-PR endpoint does.
       out.push(normalizePr(JSON.parse(run(['api', `repos/${repo}/pulls/${p.number}`]))));
     }
-    if (list.length < 100) break;
+    if (list.length < 100) return out;
   }
+  console.error(`warning: stopped after ${maxPages} pages of closed PRs; older batch PRs were not read (they count as not approved)`);
   return out;
 }
 const ghRun = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
