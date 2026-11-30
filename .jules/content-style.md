@@ -525,8 +525,9 @@ open, reverts, and any PR left open after a FAIL.
 reference figures. Never put them in blog copy, and never use them as
 `evidence.first_party` entries: they have no quoted digest rows.
 
-Measured by the weekly data pull (`dhamaka-seo-data` digest at `bd8debf`,
-generated 2026-11-27), so the Monday report can compare like with like:
+Measured by the weekly data pull (`dhamaka-seo-data` digests at `bd8debf`,
+generated 2026-11-27, and `be4a113` for the Play figure), so the Monday
+report can compare like with like:
 - Search Console clicks, last 28 days (2026-10-28 to 2026-11-24): **88**.
   This window includes the November 2026 core update rollout (10 to 24
   November), so it is a rough reference only; read it with "Google ranking
@@ -536,8 +537,8 @@ generated 2026-11-27), so the Monday report can compare like with like:
   `/blog/block-puzzle-games-no-ads`). GA4 counts only visitors who accepted
   analytics cookies.
 - Play Console new users (Daily User Installs), 28 days 2026-10-29 to
-  2026-11-25: **10**, with **10** user uninstalls (digest at `be4a113`,
-  generated 2026-11-30, the first pull with Play access). By the owner's
+  2026-11-25: **10**, with **10** user uninstalls (added 2026-11-30 from the
+  digest at `be4a113`, the first digest with the Play summary). By the owner's
   assistant's reading, Play counts install clicks rather than finished
   installs, and includes returning players.
 
