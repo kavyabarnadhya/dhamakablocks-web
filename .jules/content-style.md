@@ -672,9 +672,36 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      pages only: nothing behind a login, in a private or closed group, or in a
      personal message. Record each as a `web-search` item.
    - **Competitor and ecosystem queries:** "games like block blast",
-     "[game] vs [game]", "is [game] free/safe/offline", and People-Also-Ask
-     phrasing where a result shows it. Record as `competitor-research` or
-     `web-search`.
+     "[game] vs [game]", "is [game] free/safe/offline". Record as
+     `competitor-research` or `web-search`. (WebSearch returns titles, links
+     and a summary only; it does not show "People also ask" or related
+     searches, so never claim to have seen them.)
+   - **Result titles (added 2026-11-30, owner decision).** A question counts
+     as outside demand when, across your searches, at least 3 results from 3
+     different, unrelated sites each have a page whose title targets that
+     question (for example "How to get a high score in Block Blast").
+     Publishers write pages for searches people make, so this is a signal,
+     not a measurement. Different sites means different registrable domains
+     that are not one publisher's network. Do not count spam or hijacked
+     pages (templated "product insights", random subdomains, unrelated sites
+     carrying game titles); when unsure, leave it out. Record each page as a
+     `web-search` item: `url` is the page, `quote` its title as shown,
+     `fetched_at` today.
+   - **Autocomplete (added 2026-11-30, owner decision; supporting evidence
+     only).** For each seed phrase you may request Google's autocomplete
+     once per run with
+     `curl -s "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=<url-encoded seed>"`.
+     It returns the suggestions as JSON. At most 15 requests per run, no
+     retries, no other parameters, and never fetch Google result pages. This
+     is an unofficial endpoint; the owner accepted the risk that automated
+     requests may conflict with Google's terms. If a request fails or is
+     blocked, skip autocomplete for that run and say so; never work around
+     it. Record a suggestion you rely on as a `web-search` item: `url` is
+     the exact request URL, `quote` is "autocomplete for '<seed>': <suggestion
+     text>", `fetched_at` today. Autocomplete alone never qualifies a new
+     post: it supports a question that already meets the result-titles rule
+     or another source above. The order of suggestions is not a ranking of
+     volume; do not describe it as one.
    - **AI questions:** questions people put to ChatGPT, Perplexity, Gemini or
      Google AI Overviews, where you can actually see one: a public share page,
      or an AI Overview shown for a search (record that search's URL and the
@@ -701,7 +728,8 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      "many players ask" or similar unless the recorded URLs show it.
    - **No estimates.** Do not use search volume, keyword difficulty or traffic
      estimates from any third-party tool or article (owner decision,
-     2026-11-27: no paid keyword tool). Outside demand is a signal, not a
+     2026-11-27: no paid keyword tool), and do not infer one from result
+     titles or autocomplete. Outside demand is a signal, not a
      measured volume, and is labelled `unproven`.
 3. Stay inside this project's positioning: block-puzzle strategy/comparison
    content, app-trust questions, or the India/festive angle. No unrelated
