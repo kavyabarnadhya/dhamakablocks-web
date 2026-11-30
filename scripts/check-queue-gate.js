@@ -147,6 +147,13 @@ function listBlogSlugs(root) {
 // intent terms. The demand label must honestly describe what matched. Weaker
 // labels also need `review_after_weeks`, when the published page is checked and
 // retired if first-party data shows it earned nothing.
+const SIGNALS = new Set(['result-title', 'autocomplete']);
+const AUTOCOMPLETE_HOST = 'suggestqueries.google.com';
+function hostOf(url) {
+  try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
+}
+const isAutocomplete = (s) => s.signal === 'autocomplete' || hostOf(s.url) === AUTOCOMPLETE_HOST;
+
 function demandProblems(rec, ev) {
   const p = [];
   const rows = [];
@@ -184,9 +191,14 @@ function demandProblems(rec, ev) {
     p.push("demand_label \"impressions-only\" needs at least one first-party query row with impressions that matches the entry's intent (otherwise label it \"unproven\")");
   }
   if (label === 'unproven') {
-    const sup = Array.isArray(ev.supplementary) ? ev.supplementary : [];
-    if (!sup.some((s) => s && SUPPLEMENTARY_KINDS.has(s.kind))) {
+    const sup = (Array.isArray(ev.supplementary) ? ev.supplementary : []).filter((s) => s && SUPPLEMENTARY_KINDS.has(s.kind));
+    // Autocomplete only supports a question; result titles count only as 3+ distinct sites.
+    const plain = sup.filter((s) => !isAutocomplete(s) && s.signal !== 'result-title');
+    const titleHosts = new Set(sup.filter((s) => s.signal === 'result-title').map((s) => hostOf(s.url)).filter(Boolean));
+    if (!sup.length) {
       p.push('demand_label "unproven" needs at least one supplementary item (competitor-research, web-search or ai-question) showing the gap');
+    } else if (!plain.length && titleHosts.size < 3) {
+      p.push('demand_label "unproven" needs a supplementary item that is not autocomplete, or result titles from at least 3 different sites (autocomplete is supporting evidence only)');
     }
   }
   if (label === 'impressions-only' || label === 'unproven') {
@@ -262,6 +274,9 @@ function proposalShapeProblems(rec, policy) {
         if (typeof it.url !== 'string' || !/^https:\/\/\S+$/.test(it.url)) p.push(`${at}.url must be an https URL`);
         if (Number.isNaN(parseDate(it.fetched_at))) p.push(`${at}.fetched_at must be YYYY-MM-DD`);
         if (!nonEmpty(it.quote, 20)) p.push(`${at}.quote must quote the text relied on`);
+        if (it.signal !== undefined && !SIGNALS.has(it.signal)) p.push(`${at}.signal must be one of ${[...SIGNALS].join('/')}`);
+        if (hostOf(it.url) === AUTOCOMPLETE_HOST && it.signal !== 'autocomplete') p.push(`${at}.signal must be "autocomplete" for an autocomplete request`);
+        if (it.signal === 'autocomplete' && hostOf(it.url) !== AUTOCOMPLETE_HOST) p.push(`${at}: an autocomplete item's url must be the ${AUTOCOMPLETE_HOST} request`);
       });
     }
     if (!DEMAND_LABELS.has(ev.demand_label)) p.push(`evidence.demand_label must be one of ${[...DEMAND_LABELS].join('/')}`);
