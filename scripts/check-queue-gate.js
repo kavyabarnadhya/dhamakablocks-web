@@ -12,7 +12,7 @@
 // account). The owner can remove or edit any entry before it is merged. Only entries that the merged PR itself added or changed count as
 // approved, and only while they are still exactly (by fingerprint) the revision
 // that was merged. `--approved` checks this against GitHub's own record of who
-// merged the PR (fetched by the routine with `gh pr list --json ...`), so nothing
+// merged the PR (read with `--github` through the REST API), so nothing
 // written inside the queue, a PR body or a comment can approve anything. Each
 // approved entry is then written as its own PR, which needs its own merge.
 // Legacy "queued" and "approved" statuses are invalid; so is an `approval` block.
@@ -46,10 +46,15 @@
 //   node scripts/check-queue-gate.js --check-writable <slug>
 //        completeness check before drafting; prints the fingerprint of the exact
 //        revision. It does NOT check the owner's approval.
+//   node scripts/check-queue-gate.js --approved --github
+//        list entries the owner approved by merging a batch PR. The script reads
+//        the merged content/queue-refresh-* PRs itself through the GitHub REST API
+//        (`gh api`; gh porcelain such as `gh pr list` needs GraphQL, which Claude
+//        Code cloud sessions refuse), so no PR list is ever written by hand.
 //   node scripts/check-queue-gate.js --approved --prs <file>
-//        list entries the owner approved by merging a batch PR. <file> is the
-//        output of `gh pr list --state merged --base main --limit 50
-//        --json number,headRefName,baseRefName,mergedBy,mergeCommit`. Each merge
+//        the same from a saved PR list: either `gh pr list --json
+//        number,headRefName,baseRefName,mergedBy,mergeCommit` output or REST pull
+//        objects (`gh api repos/<owner>/<repo>/pulls/<n>`). Each merge
 //        commit and its first parent must be in local git history; the script
 //        runs `git fetch --depth=2 origin <sha>` for any it lacks. Use merge or
 //        squash merges for batch PRs (with a rebase merge only the last commit's
@@ -374,6 +379,38 @@ function queueAt(root, ref) {
   try { const q = JSON.parse(text); return Array.isArray(q) ? q : []; } catch (e) { return []; }
 }
 
+// Accepts a gh-porcelain PR record or a REST pull object; returns the porcelain shape.
+function normalizePr(pr) {
+  if (!pr || typeof pr !== 'object' || !pr.head || !pr.base) return pr;
+  return {
+    number: pr.number,
+    headRefName: pr.head.ref,
+    baseRefName: pr.base.ref,
+    mergedBy: pr.merged_by && pr.merged_by.login ? { login: pr.merged_by.login } : null,
+    mergeCommit: pr.merged_at && pr.merge_commit_sha ? { oid: pr.merge_commit_sha } : null,
+  };
+}
+
+const GITHUB_REPO = 'kavyabarnadhya/dhamakablocks-web';
+
+// Merged batch PRs into main, read through the REST API. `run(args)` returns gh's stdout.
+function fetchBatchPrs(run, repo = GITHUB_REPO, maxPages = 10) {
+  const out = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const list = JSON.parse(run(['api', `repos/${repo}/pulls?state=closed&base=main&per_page=100&page=${page}`]));
+    if (!Array.isArray(list) || list.length === 0) break;
+    for (const p of list) {
+      if (!p || !p.merged_at || !p.head || typeof p.head.ref !== 'string' || !p.head.ref.startsWith(BATCH_BRANCH_PREFIX)) continue;
+      // The list endpoint has no merged_by; the single-PR endpoint does.
+      out.push(normalizePr(JSON.parse(run(['api', `repos/${repo}/pulls/${p.number}`]))));
+    }
+    if (list.length < 100) return out;
+  }
+  console.error(`warning: stopped after ${maxPages} pages of closed PRs; older batch PRs were not read (they count as not approved)`);
+  return out;
+}
+const ghRun = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+
 // Why a merged PR does or does not count as the owner's approval of a batch.
 function prRejection(pr) {
   if (!pr || typeof pr !== 'object') return 'not a PR record';
@@ -393,7 +430,7 @@ function approvedEntries(root, queueNow, prs, opts = {}) {
   const ignored = [];
   const errors = validateQueue(queueNow, { blogSlugs: listBlogSlugs(root) });
   const current = new Map(queueNow.filter((r) => r && r.status === 'proposed').map((r) => [r.slug, r]));
-  for (const pr of Array.isArray(prs) ? prs : []) {
+  for (const pr of (Array.isArray(prs) ? prs : []).map(normalizePr)) {
     const why = prRejection(pr);
     if (why) { ignored.push({ pr: pr && pr.number, reason: why }); continue; }
     const sha = pr.mergeCommit.oid;
@@ -453,7 +490,7 @@ function main(argv) {
     const ok = reasons.length === 0;
     console.log(JSON.stringify({
       slug, writable_checks_passed: ok, fingerprint: ok ? fingerprint(rec) : null, reasons,
-      approval: 'NOT checked here. Approval is the batch PR being merged into main; check it with --approved --prs <file>.',
+      approval: 'NOT checked here. Approval is the batch PR being merged into main; check it with --approved --github.',
     }, null, 2));
     return ok ? 0 : 1;
   }
@@ -465,15 +502,21 @@ function main(argv) {
 
   if (args.includes('--approved')) {
     const file = opt('--prs');
-    if (!file) { console.error('--approved needs --prs <file> (gh pr list --state merged --json ...)'); return 2; }
     let prs;
-    try { prs = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.error(`cannot read --prs file: ${e.message}`); return 2; }
+    if (args.includes('--github')) {
+      try { prs = fetchBatchPrs(ghRun); } catch (e) { console.error(`cannot read merged PRs through gh api: ${String(e.stderr || e.message).trim()}`); return 2; }
+    } else if (file) {
+      try { prs = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.error(`cannot read --prs file: ${e.message}`); return 2; }
+    } else {
+      console.error('--approved needs --github (reads merged PRs through gh api) or --prs <file>');
+      return 2;
+    }
     const res = approvedEntries(root, queue, prs, { fetch: !args.includes('--no-fetch') });
     console.log(JSON.stringify({
       approver: APPROVER_LOGIN,
       approved: res.approved,
       ignored_prs: res.ignored,
-      note: 'Only entries added or changed by a content/queue-refresh-* PR that the approver merged into main, and unchanged since, are approved. Write each as its own PR; never merge it yourself.',
+      note: 'Only entries added or changed by a content/queue-refresh-* PR that the approver merged into main, and unchanged since, are approved. Write each as its own PR, which merges only through the self-merge gate.',
     }, null, 2));
     return 0;
   }
@@ -500,7 +543,7 @@ function main(argv) {
 
 module.exports = {
   validateQueue, proposalShapeProblems, proposalContextProblems, contentHash, fingerprint,
-  listBlogSlugs, parseDate, approvedEntries, prRejection,
+  listBlogSlugs, parseDate, approvedEntries, prRejection, normalizePr, fetchBatchPrs,
   POLICY_DEFAULTS, APPROVER_LOGIN, BATCH_BRANCH_PREFIX,
 };
 

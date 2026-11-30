@@ -387,8 +387,8 @@ test('the fingerprint changes when the proposal (including evidence) is edited, 
 
 test('the module exposes the proposal checks, the merge-based approval check and a single policy default', () => {
   assert.deepEqual(Object.keys(gate).sort(), [
-    'APPROVER_LOGIN', 'BATCH_BRANCH_PREFIX', 'POLICY_DEFAULTS', 'approvedEntries', 'contentHash', 'fingerprint',
-    'listBlogSlugs', 'parseDate', 'prRejection', 'proposalContextProblems', 'proposalShapeProblems', 'validateQueue',
+    'APPROVER_LOGIN', 'BATCH_BRANCH_PREFIX', 'POLICY_DEFAULTS', 'approvedEntries', 'contentHash', 'fetchBatchPrs', 'fingerprint',
+    'listBlogSlugs', 'normalizePr', 'parseDate', 'prRejection', 'proposalContextProblems', 'proposalShapeProblems', 'validateQueue',
   ]);
   assert.deepEqual(Object.keys(gate.POLICY_DEFAULTS), ['maxEvidenceAgeDaysAtProposal']);
   assert.equal(gate.APPROVER_LOGIN, 'kavyabarnadhya');
@@ -553,4 +553,46 @@ test('the real content-queue.json is valid; nothing is queued or approved; the I
   // one must still pass the gate, which the validateQueue check above covers.
   const res = cli(root, ['--proposals']);
   assert.equal(res.status, 0, res.stderr);
+});
+
+
+// ---------- REST approval source (gh api; gh porcelain needs GraphQL) ----------
+
+const restPr = (n, over = {}) => ({
+  number: n, merged_at: '2026-11-26T08:21:00Z', merge_commit_sha: 'a'.repeat(40),
+  head: { ref: 'content/queue-refresh-2026-11-26' }, base: { ref: 'main' },
+  merged_by: { login: 'kavyabarnadhya' }, ...over,
+});
+
+test('normalizePr turns a REST pull object into the porcelain shape and leaves porcelain records alone', () => {
+  assert.deepEqual(gate.normalizePr(restPr(164)), {
+    number: 164, headRefName: 'content/queue-refresh-2026-11-26', baseRefName: 'main',
+    mergedBy: { login: 'kavyabarnadhya' }, mergeCommit: { oid: 'a'.repeat(40) },
+  });
+  assert.equal(gate.prRejection(gate.normalizePr(restPr(1, { merged_at: null }))), 'no merge commit');
+  assert.match(gate.prRejection(gate.normalizePr(restPr(1, { merged_by: null }))), /merged by "nobody"/);
+  const porcelain = { number: 2, headRefName: 'x', baseRefName: 'main', mergedBy: null, mergeCommit: null };
+  assert.equal(gate.normalizePr(porcelain), porcelain);
+});
+
+test('fetchBatchPrs lists closed PRs page by page and reads merged_by only for merged batch PRs', () => {
+  const calls = [];
+  const pages = {
+    1: [...Array.from({ length: 98 }, (_, i) => restPr(200 + i, { head: { ref: 'claude/x' } })),
+      restPr(164, { merged_by: undefined }), restPr(150, { merged_at: null })],
+    2: [restPr(120, { merged_by: undefined })],
+  };
+  const run = (args) => {
+    calls.push(args.join(' '));
+    const m = args[1].match(/page=(\d+)$/);
+    if (m) return JSON.stringify(pages[m[1]] || []);
+    const n = Number(args[1].split('/').pop());
+    return JSON.stringify(restPr(n, n === 120 ? { merged_by: { login: 'someone-else' } } : {}));
+  };
+  const prs = gate.fetchBatchPrs(run, 'o/r');
+  assert.deepEqual(prs.map((p) => [p.number, p.mergedBy.login]), [[164, 'kavyabarnadhya'], [120, 'someone-else']]);
+  assert.deepEqual(calls, [
+    'api repos/o/r/pulls?state=closed&base=main&per_page=100&page=1', 'api repos/o/r/pulls/164',
+    'api repos/o/r/pulls?state=closed&base=main&per_page=100&page=2', 'api repos/o/r/pulls/120',
+  ]);
 });
