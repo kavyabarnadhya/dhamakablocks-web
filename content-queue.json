@@ -312,7 +312,8 @@
     "intent": "woodoku blast tips, woodoku vs block blast",
     "angle": "The query \"woodoku blast tips\" lands on this comparison page with real impressions but at a weak position (16.5) and zero clicks -- the page currently has no tips-style content, only a feature comparison. A short, generic tips section gives it content that actually matches tips-style search intent.",
     "internal_links": ["dhamaka-blocks-tips-and-tricks", "block-puzzle-common-mistakes"],
-    "status": "proposed",
+    "status": "published",
+    "published_at": "2026-11-30",
     "proposed_at": "2026-11-26",
     "publish_after": "2026-11-30",
     "changes": [
