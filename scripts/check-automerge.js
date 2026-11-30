@@ -37,7 +37,8 @@ const { execFileSync } = require('child_process');
 const SITE = 'https://dhamakablocks.com';
 const CONFIG_PATH = '.jules/automerge.json';
 const CONFIG_DEFAULTS = Object.freeze({
-  enabled: false, max_article_merges_per_7_days: 4, top_page: 'block-blast-alternatives', top_page_min_days_between_edits: 7,
+  enabled: false, max_post_merges_per_7_days: 4, max_edit_merges_per_7_days: 2,
+  top_page: 'block-blast-alternatives', top_page_min_days_between_edits: 7,
 });
 const COMBO_TIERS = new Set([1, 2, 3.5, 5, 7, 10]);
 const MAX_TITLE = 70;
@@ -214,11 +215,13 @@ function readConfig(root, base) {
   try { return { ...CONFIG_DEFAULTS, ...JSON.parse(git(root, ['show', `${base}:${CONFIG_PATH}`])) }; } catch (e) { return { ...CONFIG_DEFAULTS, missing: true }; }
 }
 
-// Article PRs (post/edit/revert) merged into base in the last 7 days, from merge-commit subjects.
-function recentArticleMerges(root, base, now) {
+// New-post or edit PRs (kind 'post' or 'edit') merged into base in the last 7 days, from
+// merge-commit subjects. Separate caps (owner decision, 2026-11-30); reverts are never capped.
+function recentMerges(root, base, now, kind) {
   const since = new Date(now - 7 * 86400000).toISOString();
   const out = git(root, ['log', '--first-parent', '--merges', `--since=${since}`, '--format=%s', base]);
-  return out.split('\n').filter((s) => /Merge pull request #\d+ from [^/\s]+\/content\/(post|edit|revert)-/.test(s)).length;
+  const re = new RegExp(`Merge pull request #\\d+ from [^/\\s]+\\/content\\/${kind}-`);
+  return out.split('\n').filter((s) => re.test(s)).length;
 }
 
 function lastChangeDays(root, base, file, now) {
@@ -251,8 +254,9 @@ function main(argv) {
   if (cfg.missing) problems.push(`${CONFIG_PATH} is missing on the base branch: auto-merge is off`);
   else if (cfg.enabled !== true) problems.push(`auto-merge is switched off in ${CONFIG_PATH} (owner's pause switch)`);
   if (kind === 'post' || kind === 'edit') {
-    const n = recentArticleMerges(root, base, now);
-    if (n >= cfg.max_article_merges_per_7_days) problems.push(`${n} article PRs merged in the last 7 days (cap ${cfg.max_article_merges_per_7_days})`);
+    const cap = kind === 'post' ? cfg.max_post_merges_per_7_days : cfg.max_edit_merges_per_7_days;
+    const n = recentMerges(root, base, now, kind);
+    if (n >= cap) problems.push(`${n} ${kind === 'post' ? 'new-post' : 'edit'} PRs merged in the last 7 days (cap ${cap})`);
   }
   const topFile = `blog/${cfg.top_page}.html`;
   if (kind === 'edit' && files.some((f) => f.path === topFile)) {

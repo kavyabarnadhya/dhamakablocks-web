@@ -271,7 +271,7 @@ batches, and the owner approves a batch by merging it:
    research").
 4. **Write.** On each run the routine lists approved entries with
    `node scripts/check-queue-gate.js --approved --github` (see "Writing an
-   approved entry") and writes up to 2 of them, each as its own PR.
+   approved entry") and writes up to 3 of them, each as its own PR.
 5. **Self-merge each article PR** once it passes the self-merge gate. The
    owner can review, change or close any PR before that, and reads a weekly
    summary.
@@ -393,34 +393,28 @@ Never write a PR list or an approval file by hand.
    entries that PR added or changed, and only while each is unchanged since.
 2. Skip any approved entry that already has an open PR on
    `content/post-<slug>` or `content/edit-<target>` (see "GitHub commands").
-3. Write up to 2 per run. Weekly target (owner decision, 2026-11-27): 3 new
-   posts and 1 page edit. Before choosing each entry, count the
-   `content/post-*`, `content/edit-*` and `content/revert-*` PRs merged into
-   `main` in the last 7 days (by merge time, the same count the self-merge
-   gate's 4-merge cap uses), plus any such PR still open, as if merged. Also
-   count as an edit any other merged change to an existing `blog/*.html` page
-   made outside the content loop, such as the scheduled 2 December 2026
-   top-page edit, but not a shared-UI change replicated across many pages
-   (for example a footer link). The script's 4-merge cap does not see those
-   changes, so this part is agent-enforced. Count posts and edits separately; reverts count only
-   toward the total. Recount before choosing each entry, including the PRs
-   opened earlier in this run. An entry is waiting when it is approved, has no
-   open PR, and its `publish_after` has passed. A top-page edit is not waiting
-   until 7 days have passed since the last merged change to
+3. Write up to 3 per run. New posts and page edits have separate weekly
+   limits (owner decision, 2026-11-30): at most **4 new posts** and **2 page
+   edits** merged in any 7 days, set in `.jules/automerge.json` and enforced
+   by `scripts/check-automerge.js` from the merge commits on `main`. Reverts
+   are never capped. Before choosing each entry, count the `content/post-*`
+   and `content/edit-*` PRs merged into `main` in the last 7 days (by merge
+   time), plus any such PR still open, as if merged; recount after each PR
+   you open in this run. Also count as an edit any other merged change to an
+   existing `blog/*.html` page made outside the content loop, but not a
+   shared-UI change replicated across many pages (for example a footer
+   link). The script does not see those outside changes, so that part is
+   agent-enforced. An entry is waiting when it is approved, has no open PR,
+   and its `publish_after` has passed. A top-page edit is not waiting until 7
+   days have passed since the last merged change to
    `blog/block-blast-alternatives.html`. Then choose, in this order:
-   1. a new post, if fewer than 3 posts merged and one is waiting;
-   2. otherwise a page edit, if no edit merged and one is waiting;
-   3. otherwise, if fewer than 4 merged in total, any waiting entry. This is how
-      an edit takes a post's place when no post is waiting, so it may go past
-      1 edit;
-   4. otherwise, write nothing more this run.
-   Within a kind, take the oldest `proposed_at` first. The 3-post and 1-edit
-   limits are this file's rule; no script enforces them. Scripts enforce the
-   4-merge total and the 7 days between top-page edits
-   (`scripts/check-automerge.js`). Write an `internal-links` edit that links to a new post only after
-   that post is merged into `main`.
-   The 4 edits approved in #164 (26 November 2026) predate this rule. While no
-   new post is waiting, step 3 lets them be written within the 4-merge cap.
+   1. a new post, if fewer than 4 posts are counted and one is waiting;
+   2. otherwise a page edit, if fewer than 2 edits are counted and one is
+      waiting;
+   3. otherwise, write nothing more this run.
+   Within a kind, take the oldest `proposed_at` first. A post never uses an
+   edit's place, and an edit never uses a post's. Write an `internal-links`
+   edit that links to a new post only after that post is merged into `main`.
    Each entry goes on its own branch, `content/post-<slug>` for a new post or
    `content/edit-<target>` for an edit, with its own PR. In that PR set the
    entry's `status` to `published` (add `published_at`, today in IST). Do not
@@ -464,9 +458,9 @@ ALL of these hold:
    commits. Never bypass a failing check or a branch rule, and never merge a
    PR whose head changed after the review.
 
-Caps (in `.jules/automerge.json`): at most 4 article PRs (post/edit/revert)
-merged in any 7 days, and at least 7 days between edits of the top page
-(`block-blast-alternatives`). If `enabled` is false, nothing is merged; the
+Caps (in `.jules/automerge.json`): at most 4 new-post PRs and, separately, at
+most 2 edit PRs merged in any 7 days (reverts are not capped), and at least 7
+days between edits of the top page (`block-blast-alternatives`). If `enabled` is false, nothing is merged; the
 routine keeps writing PRs and leaves them open for the owner.
 
 ## Monitoring and auto-revert
@@ -608,9 +602,9 @@ than leaving it to accumulate. Do not delete a page yourself.
 
 Run when there is no open `content/queue-refresh-*` PR (an open one is still
 going through the self-merge gate, see step 3 of "How the content loop works")
-and fewer than 4 approved entries are still unwritten. An entry counts as
-written once its PR is open or merged. Each run writes before it researches,
-so after a run writes 2 of 4 waiting entries, research runs in that same run. Research produces proposals only:
+and fewer than 4 approved new posts are still unwritten (approved edits do
+not hold research back; they have their own weekly limit). An entry counts as
+written once its PR is open or merged. Research produces proposals only:
 
 1. Read the automated digest and the manual digest as described in "Data
    sources". Steer by the data, highest expected gain first. Prefer
@@ -753,10 +747,10 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
    content, app-trust questions, or the India/festive angle. No unrelated
    gaming topics. Hard rules apply: no solver/cheat/MOD-APK topics, no invented
    numbers, never claim Dhamaka Blocks is ad-free.
-4. Propose 6-8 entries per batch, about three new posts for every page edit
-   (for example 6 new posts and 2 edits). Only 4 entries are merged a week,
-   so an unwritten backlog is expected; research runs again when fewer than 4
-   approved entries are unwritten.
+4. Propose 6-8 entries per batch, mostly new posts (for example 6 new posts
+   and 2 edits). At most 4 new posts and 2 edits are merged a week, so an
+   unwritten backlog is expected; research runs again when fewer than 4
+   approved new posts are unwritten.
    **When a new post qualifies.** It has:
    - first-party evidence (`evidence.first_party`, quoting a zero result where
      there is no match). If neither digest is usable, propose nothing that

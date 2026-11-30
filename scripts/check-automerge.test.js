@@ -153,7 +153,7 @@ function repo(config) {
   return { root, g };
 }
 const run = (root, head) => spawnSync(process.execPath, [CLI, '--root', root, '--base', 'main', '--head-ref', head], { encoding: 'utf8' });
-const ON = { enabled: true, max_article_merges_per_7_days: 4, top_page: 'block-blast-alternatives', top_page_min_days_between_edits: 7 };
+const ON = { enabled: true, max_post_merges_per_7_days: 4, max_edit_merges_per_7_days: 2, top_page: 'block-blast-alternatives', top_page_min_days_between_edits: 7 };
 
 function editBranch({ root, g }, branch, file, mutate) {
   g('checkout', '-q', '-b', branch);
@@ -183,7 +183,7 @@ test('CLI: an allowed edit passes; the pause switch, a missing config or a prote
   assert.match(run(none.root, 'content/edit-alpha-post').stderr, /missing on the base branch/);
 
   const sneaky = repo(ON);
-  editBranch(sneaky, 'content/edit-alpha-post', '.jules/automerge.json', () => JSON.stringify({ ...ON, max_article_merges_per_7_days: 999 }));
+  editBranch(sneaky, 'content/edit-alpha-post', '.jules/automerge.json', () => JSON.stringify({ ...ON, max_post_merges_per_7_days: 999, max_edit_merges_per_7_days: 999 }));
   const res = run(sneaky.root, 'content/edit-alpha-post');
   assert.equal(res.status, 1);
   assert.match(res.stderr, /may never change/);
@@ -205,13 +205,24 @@ test('CLI: top-page edits are spaced at least 7 days apart', () => {
   assert.match(run(r.root, 'content/edit-block-blast-alternatives').stderr, /min 7 days between top-page edits/);
 });
 
-test('CLI: the weekly cap counts merged article PRs on the base branch', () => {
-  const r = repo({ ...ON, max_article_merges_per_7_days: 1 });
+test('CLI: new posts and edits have separate weekly caps; reverts are not capped', () => {
+  const r = repo({ ...ON, max_post_merges_per_7_days: 1, max_edit_merges_per_7_days: 1 });
   r.g('checkout', '-q', '-b', 'content/post-one');
   fs.writeFileSync(path.join(r.root, 'content-queue.json'), '[1]');
   r.g('commit', '-q', '-am', 'x');
   r.g('checkout', '-q', 'main');
   r.g('merge', '-q', '--no-ff', '-m', 'Merge pull request #1 from kavyabarnadhya/content/post-one', 'content/post-one');
+  r.g('checkout', '-q', '-b', 'content/revert-alpha-post-2026-11-30');
+  fs.writeFileSync(path.join(r.root, 'content-queue.json'), '[2]');
+  r.g('commit', '-q', '-am', 'y');
+  r.g('checkout', '-q', 'main');
+  r.g('merge', '-q', '--no-ff', '-m', 'Merge pull request #2 from kavyabarnadhya/content/revert-alpha-post-2026-11-30', 'content/revert-alpha-post-2026-11-30');
+  // one post merged: an edit is still allowed (its own cap is untouched, and the revert does not count)
   editBranch(r, 'content/edit-alpha-post', 'blog/alpha-post.html', (s) => s.replace('Beta</a>', 'Beta guide</a>'));
-  assert.match(run(r.root, 'content/edit-alpha-post').stderr, /1 article PRs merged in the last 7 days \(cap 1\)/);
+  const edit = run(r.root, 'content/edit-alpha-post');
+  assert.doesNotMatch(edit.stderr, /PRs merged in the last 7 days/);
+  r.g('checkout', '-q', 'main');
+  r.g('merge', '-q', '--no-ff', '-m', 'Merge pull request #3 from kavyabarnadhya/content/edit-alpha-post', 'content/edit-alpha-post');
+  editBranch(r, 'content/edit-alpha-post-2', 'blog/alpha-post.html', (s) => s.replace('Beta guide</a>', 'Beta guide two</a>'));
+  assert.match(run(r.root, 'content/edit-alpha-post-2').stderr, /1 edit PRs merged in the last 7 days \(cap 1\)/);
 });
