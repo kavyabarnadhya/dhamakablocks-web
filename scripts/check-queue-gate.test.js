@@ -236,6 +236,23 @@ test('unproven: no first-party match, but supplementary research and a review da
   assert.ok(has(validate(unproven((x) => { x.evidence.first_party = []; })), /first_party is empty/), 'the zero first-party result must still be quoted');
 });
 
+test('unproven: autocomplete alone never qualifies, and result titles need 3 different sites', () => {
+  const ac = { kind: 'web-search', signal: 'autocomplete', url: 'https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20blast%20how', fetched_at: '2026-11-18', quote: "autocomplete for 'block blast how': block blast how do combos work" };
+  const title = (host) => ({ kind: 'web-search', signal: 'result-title', url: `https://${host}/guide`, fetched_at: '2026-11-18', quote: 'title: How do combos work in Block Blast? (search: block blast combos)' });
+  const only = (items) => unproven((x) => { x.evidence.supplementary = items; });
+  assert.ok(has(validate(only([ac])), /not autocomplete, or result titles from at least 3 different sites/));
+  assert.ok(has(validate(only([ac, title('a.com'), title('www.a.com'), title('b.com')])), /at least 3 different sites/), 'www. is the same site');
+  assert.deepEqual(validate(only([ac, title('a.com'), title('b.com'), title('c.org')])), []);
+  assert.ok(has(validate(only([title('a.example.com'), title('b.example.com'), title('c.example.com')])), /at least 3 different sites/), 'subdomains of one domain are one site');
+  assert.ok(has(validate(only([title('x.blogspot.com'), title('y.blogspot.com'), title('b.com')])), /at least 3 different sites/), 'one blog platform is one site');
+  assert.deepEqual(validate(only([title('a.co.uk'), title('b.co.uk'), title('c.com')])), [], 'two-part suffixes are handled');
+  assert.ok(has(validate(only([{ ...title('a.com'), signal: undefined }])), /signal must be "result-title"/), 'an unlabelled title is caught');
+  assert.deepEqual(validate(only([ac, { kind: 'competitor-research', url: 'https://example.com/c', fetched_at: '2026-11-18', quote: 'Three competitor pages rank for this question; the site has none.' }])), []);
+  assert.ok(has(validate(only([{ ...ac, signal: undefined }])), /signal must be "autocomplete"/), 'an autocomplete URL must be labelled');
+  assert.ok(has(validate(only([{ ...title('a.com'), signal: 'autocomplete' }])), /autocomplete item's url/));
+  assert.ok(has(validate(only([{ ...title('a.com'), signal: 'popular' }])), /signal must be one of/));
+});
+
 test('weaker labels are never described as validation', () => {
   assert.ok(has(validate(unproven((x) => { x.evidence.summary = 'Competitor rankings prove the demand.'; })), /must not be overstated/));
 });

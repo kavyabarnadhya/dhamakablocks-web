@@ -649,9 +649,10 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      the honest "no ads" angle, India, then offline and gameplay tips.
      Wellness/lifestyle only with a rising query in the digest.
    - **Outside demand** (`unproven`), found as described in step 2: questions
-     players ask, topics competitors rank for, and questions people ask AI
-     assistants about block puzzle games, that no existing post answers in
-     depth.
+     players ask, topics competitors rank for, questions many unrelated sites
+     write pages for (result titles), with Google autocomplete as supporting
+     evidence, and questions people ask AI assistants about block puzzle
+     games, that no existing post answers in depth.
    - **Other languages** only where the digest shows impressions (e.g.
      Indonesian, German), and only as a labelled proposal for the owner.
    Then the edit slots:
@@ -672,9 +673,51 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      pages only: nothing behind a login, in a private or closed group, or in a
      personal message. Record each as a `web-search` item.
    - **Competitor and ecosystem queries:** "games like block blast",
-     "[game] vs [game]", "is [game] free/safe/offline", and People-Also-Ask
-     phrasing where a result shows it. Record as `competitor-research` or
-     `web-search`.
+     "[game] vs [game]", "is [game] free/safe/offline". Record as
+     `competitor-research` or `web-search`. (WebSearch returns titles, links
+     and a summary only; it does not show "People also ask" or related
+     searches, so never claim to have seen them.)
+   - **Result titles (added 2026-11-30, owner decision).** A question counts
+     as outside demand when at least 3 results from 3 different sites each
+     have a page whose title targets that question: the title contains the
+     question's key terms (for example "How do combos work in Block Blast?"
+     for "block blast combos"), not a generic "Block Blast tips". Publishers
+     write pages for searches people make, so this is a signal, not a
+     measurement. Different sites means different domains; you cannot see
+     who owns a site, so do not count copies or syndicated versions of one
+     article, near-identical titles from one template, a competitor game's
+     own pages, or spam and hijacked pages (templated "product insights",
+     random subdomains, unrelated sites carrying game titles). When unsure,
+     leave it out. Find the titles with at least one search worded
+     differently from the question itself, so the titles are not just an
+     echo of your query. Record each page as a `web-search` item with
+     `"signal": "result-title"`: `url` is the page, `quote` is
+     "title: <title as shown> (search: <your search words>)", `fetched_at`
+     today. The gate counts result titles only as a set from 3 or more
+     different sites.
+   - **Autocomplete (added 2026-11-30, owner decision; supporting evidence
+     only; optional).** If the run has a shell with outbound access, you may
+     request Google's autocomplete with
+     `curl -sS --max-time 10 "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=<url-encoded seed>"`.
+     A seed is one seed phrase from the list above plus at most one modifier
+     (for example "block blast how"). At most 15 requests per run, counting
+     failed ones; choose seeds that bear on the questions you are already
+     researching. No retries, no other parameters, and never fetch Google
+     result pages. The response is JSON; the suggestions are the list in its
+     second element. A request fails when it does not return JSON with that
+     list; then stop using autocomplete for the rest of the run and say so.
+     Items recorded before the failure stay valid. Never work around a
+     failure. This is an unofficial endpoint; the owner accepted the risk that
+     automated requests may conflict with Google's terms. Ignore suggestions
+     about solvers, cheats, hacks, MOD APKs or getting rid of a game's ads
+     (for example "how to get rid of ads"), and never use them as seeds.
+     Honest "no ads" and "offline" questions stay in scope. Record a suggestion you rely on as a `web-search` item
+     with `"signal": "autocomplete"`: `url` is the exact request URL, `quote`
+     is "autocomplete for '<seed>': <suggestion text>", `fetched_at` today.
+     Autocomplete alone never qualifies a new post (the gate enforces this):
+     it supports a question that already meets the result-titles rule or
+     another source above. The order of suggestions is not a ranking of
+     volume.
    - **AI questions:** questions people put to ChatGPT, Perplexity, Gemini or
      Google AI Overviews, where you can actually see one: a public share page,
      or an AI Overview shown for a search (record that search's URL and the
@@ -691,7 +734,8 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      first-party items only. `content-queue.json` is not served on the site
      (`.assetsignore`), but it is in the git history, so treat it as public:
      - the quote is the question only, in one or two sentences, preferably a
-       paraphrase starting "paraphrase of:";
+       paraphrase starting "paraphrase of:" (result-title and autocomplete
+       items use their own fixed formats above);
      - remove usernames, handles, real names, places and any personal detail;
        if the question cannot be separated from them, do not use that source;
      - from an AI share page, store the question only, never the rest of the
@@ -701,7 +745,9 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      "many players ask" or similar unless the recorded URLs show it.
    - **No estimates.** Do not use search volume, keyword difficulty or traffic
      estimates from any third-party tool or article (owner decision,
-     2026-11-27: no paid keyword tool). Outside demand is a signal, not a
+     2026-11-27: no paid keyword tool), and do not infer one from result
+     titles or autocomplete. Never call a suggestion or topic "popular",
+     "trending" or "frequently searched". Outside demand is a signal, not a
      measured volume, and is labelled `unproven`.
 3. Stay inside this project's positioning: block-puzzle strategy/comparison
    content, app-trust questions, or the India/festive angle. No unrelated
@@ -715,8 +761,15 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
    - first-party evidence (`evidence.first_party`, quoting a zero result where
      there is no match). If neither digest is usable, propose nothing that
      needs first-party evidence, including outside-demand posts;
-   - for the `unproven` label, at least one supplementary item stored as in
-     step 2;
+   - for the `unproven` label, supplementary evidence stored as in step 2:
+     at least one item that is not autocomplete or a result title (such as a
+     player question, competitor research or an AI question), or result
+     titles from at least 3 different sites. Autocomplete items never count
+     toward this on their own. `scripts/check-queue-gate.js` enforces both,
+     counting sites by domain (subdomains and blog platforms count as one
+     site) and requiring `"signal": "result-title"` on any quote that starts
+     with "title:". It cannot tell a page title recorded without that format;
+     record titles only as described in step 2;
    - a pass on the overlap rule below;
    - a narrow, practical scope that answers one question fully.
    Every claim about Dhamaka Blocks must come from "Confirmed game facts".
