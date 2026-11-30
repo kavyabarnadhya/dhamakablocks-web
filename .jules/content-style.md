@@ -535,11 +535,15 @@ generated 2026-11-27), so the Monday report can compare like with like:
   `/blog/block-blast-alternatives`, 1 on `/`, 1 on
   `/blog/block-puzzle-games-no-ads`). GA4 counts only visitors who accepted
   analytics cookies.
+- Play Console new users (Daily User Installs), 28 days 2026-10-29 to
+  2026-11-25: **10**, with **10** user uninstalls (digest at `be4a113`,
+  generated 2026-11-30, the first pull with Play access). By the owner's
+  assistant's reading, Play counts install clicks rather than finished
+  installs, and includes returning players.
 
 Reported by the owner's assistant from the consoles, for reference only:
-- Play Console new users, 30 Oct to 25 Nov 2026: **9** (about 2 a week). By
-  the assistant's reading, Play counts install clicks rather than finished
-  installs, and includes returning players.
+- Play Console new users, 30 Oct to 25 Nov 2026: **9** (about 2 a week); it
+  agrees with the measured figure above, which covers one more day.
 - GA4 app first opens, 1 Oct to 25 Nov 2026: **29**, after the assistant
   removed test devices. The window includes open testing before the
   production launch on 31 Oct, and the figure is not comparable with Play's.
@@ -549,13 +553,15 @@ characters):
 - Give Search Console clicks and `play_store_click` events for the digest's
   latest 28-day window next to the measured baselines, with both windows'
   dates. Both are stored snapshots, not live figures.
-- Installs: the digest's Play section lists report files and columns only;
-  it does not report a new-user number, and its monthly files do not match
-  the 30 Oct to 25 Nov window. If the section could not be read (for
-  example a 403), or unless a digest section reports new users for a stated
-  window, write "Play new users: not available from the digest" and
-  do not estimate or add up rows yourself. The digest has no app first-open
-  figure: do not restate or compare the GA4 first-open number.
+- Installs: quote the "Summary, 28 days ..." lines at the top of the
+  digest's Play section (new users, uninstalls, and their dates) next to the
+  measured Play baseline above, with both windows. Say how many of the 28
+  dates were present and repeat any warning line. Store-listing traffic has
+  its own row dates; do not describe it as the installs window. If the Play
+  section could not be read (for example a 403) or has no summary, write
+  "Play new users: not available from the digest". Never estimate or add up
+  rows yourself. The digest has no app first-open figure: do not restate or
+  compare the GA4 first-open number.
 - At about 2 installs a week and 10 Play-store clicks in 28 days (8 of them
   on one page), treat any change in either as noise until it holds for at
   least 4 consecutive weekly reads. Never attribute installs to a page or
