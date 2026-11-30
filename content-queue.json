@@ -509,5 +509,116 @@
       "limits": "Each row is small (1-22 impressions over 90 days) from a thin-data property; positions 9-22 are page-1/page-2 borderline, so a content addition may not move the weakest ones. Measured during the November 2026 core update window, so early movement should not be read as the effect of this change.",
       "summary": "Four close variants of this page's own 'no ads' phrase already land on it with 36 combined impressions and zero clicks over 90 days, pointing to a content-matching gap rather than a ranking gap."
     }
+  },
+  {
+    "slug": "edit-block-blast-alternatives-2026-11-30",
+    "type": "edit",
+    "target": "block-blast-alternatives",
+    "title": "Expand the comparison table, add an answer-box ItemList and 2 FAQ items (edit 2 of 2)",
+    "intent": "games like block blast, games similar to block blast, block blast similar games, games like block blast for android",
+    "angle": "Continues the owner-approved 25 Nov audit (PR #156 was edit 1 of 2: factual fix + retitle; this is the follow-up 'items 3-6' it named, due from 2026-12-02). The top page keeps growing (28-day clicks 52, up from 36 the previous 28 days per the automated digest) while its own 'similar games' and 'for android' query variants still get zero clicks on real impressions, suggesting the current 3-row table and 4-item FAQ under-serve those close variants of the page's main intent.",
+    "internal_links": ["blockudoku-vs-block-blast", "woodoku-vs-block-blast", "1010-vs-block-blast"],
+    "status": "proposed",
+    "proposed_at": "2026-11-30",
+    "publish_after": "2026-12-03",
+    "changes": [
+      {
+        "element": "table",
+        "proposed": "Expand the score-table from 3 rows (Block Blast!, 1010!, Dhamaka Blocks) to 5, adding Blockudoku and Woodoku. Reuse only facts already published and hedged on this site's own comparison posts: Grid 9×9 with 3×3 sub-boxes for both (blockudoku-vs-block-blast.html, woodoku-vs-block-blast.html), Offline Yes (same posts), Combo/Streak Scoring 'Varies by version' (the same hedge already used for 1010!, since neither existing post makes a specific combo claim for Blockudoku or Woodoku itself), Made in India No. Do not add Tetris to this table: the site's own tetris-vs-block-puzzle-games post treats Tetris as a different genre (falling, timed pieces), not a tray-placement alternative, so adding it here would contradict that post. If an additional genuinely comparable, independently verifiable game turns up at write time, it may be added too, but the table is not padded to a specific count.",
+        "reason": "Matches 'games similar to block blast' (1 click/58 impressions/pos 12.2) and 'block blast similar games' (0/8/pos 9.25, page_query_d90) — both ask for alternatives beyond the current 3, and Blockudoku/Woodoku are the site's two next-best-performing comparison posts (8 and 2 clicks respectively in the last 28 days per the automated digest Pages section)."
+      },
+      {
+        "element": "schema",
+        "proposed": "Add an `ItemList` node to the page's existing `@graph` (alongside the `Article`, `BreadcrumbList` and `FAQPage` nodes already there), listing the expanded table's rows in order with each game's name and a one-line hedged description, matching Google's AI-answer-box pattern for comparison/listicle queries.",
+        "reason": "Google's pre-announced December 2026 core update (Search Status Dashboard, 2026-11-24) focuses on 'how our systems understand and rank relevant content ... for longer and more complex questions'; an explicit ItemList gives crawlers a structured answer for 'games like block blast' / 'games similar to block blast' style queries without changing the visible copy."
+      },
+      {
+        "element": "internal-links",
+        "proposed": "Add inline links from the new Blockudoku and Woodoku table rows (or the prose introducing the table) to this site's own blockudoku-vs-block-blast and woodoku-vs-block-blast posts, and keep/add a link to 1010-vs-block-blast near the existing 1010! row, so readers comparing alternatives can go deeper on any one of them.",
+        "reason": "Ties the expanded table to the site's own comparison cluster, which the manual digest's cluster-performance notes call 'the winner' at roughly 80% of 3-month clicks."
+      },
+      {
+        "element": "faq",
+        "proposed": "Add 2 FAQ items (bringing the total to 6) and the matching FAQPage JSON-LD entries: (1) 'Are there other block-puzzle games similar to Block Blast, like Blockudoku or Woodoku?' — yes, hedged, naming Blockudoku and Woodoku as sudoku/wood-styled alternatives with a box-clear rule, linking to both comparison posts. (2) 'Is there a block puzzle game like Block Blast for Android?' — yes, naming Dhamaka Blocks as Android/Play-Store-only per 'Confirmed game facts', noting the others are commonly available on Android too (hedged, no specific store-count claim).",
+        "reason": "Matches 'games similar to block blast' / 'block blast similar games' (see table reason above) and 'games like block blast for android' (0 clicks/14 impressions/pos 5.79, page_query_d90) — a strong position with zero clicks, suggesting the snippet doesn't yet answer the Android-specific phrasing directly."
+      }
+    ],
+    "evidence": {
+      "first_party": [
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Pages section)",
+          "fetched_at": "2026-11-30",
+          "window": "last 28 days: 2026-10-31 to 2026-11-27",
+          "quote": "/blog/block-blast-alternatives | 52 | 36 | 2314 | 2.2% | 7.8 (Page | Clicks | Prev | Impressions | CTR | Position)",
+          "rows": [
+            { "page": "/blog/block-blast-alternatives", "clicks": 52, "impressions": 2314 }
+          ]
+        },
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/data/2026-11-30/bundle.json (gsc.page_query_d90), same automated pull as digest.md at commit be4a113",
+          "fetched_at": "2026-11-30",
+          "window": "last 90 days: 2026-08-30 to 2026-11-27",
+          "quote": "page_query_d90 rows landing on /blog/block-blast-alternatives: \"games like block blast\" 6 clicks/351 impressions pos 9.81; \"games similar to block blast\" 1/58 pos 12.17; \"block blast similar games\" 0/8 pos 9.25; \"games like block blast for android\" 0/14 pos 5.79",
+          "rows": [
+            { "query": "games like block blast", "clicks": 6, "impressions": 351 },
+            { "query": "games similar to block blast", "clicks": 1, "impressions": 58 },
+            { "query": "block blast similar games", "clicks": 0, "impressions": 8 },
+            { "query": "games like block blast for android", "clicks": 0, "impressions": 14 }
+          ]
+        }
+      ],
+      "demand_label": "observed",
+      "limits": "This is the site's top page, already dominant on its main 'alternative'/'games like' queries; the narrower variants targeted here ('similar games', 'for android') are each a small slice (8-58 impressions over 90 days) of a thin-data property, so the expansion is a targeted refinement, not a guarantee of proportionally more clicks. The page's edit-1 baseline (recorded 2026-11-25) was measured during the November 2026 core update and is monitor-only; this second edit adds its own evidence rather than relying on that baseline.",
+      "summary": "The page's main 'games like block blast' query already converts (6 clicks/351 impressions), but its closer variants ('similar games', 'for android') get real impressions and zero clicks, and the page's own comparison-cluster siblings (Blockudoku, Woodoku) aren't yet represented in its table or FAQ — continuing the owner-approved audit's items 3-6."
+    }
+  },
+  {
+    "slug": "edit-block-puzzle-games-before-bed-2026-11-30",
+    "type": "edit",
+    "target": "block-puzzle-games-before-bed",
+    "title": "Name Block Blast in the top FAQ answer so the snippet matches the branded 'does block blast help you sleep' query",
+    "intent": "does block blast help you sleep",
+    "angle": "The page's own top FAQ question already covers this topic generically ('Does playing a block puzzle game before bed actually help you sleep?') but never names Block Blast, while the real query people type names it directly. Naming it (hedged, no medical claim, no claim about Block Blast specifically) should make the snippet read as a closer match without changing what the answer actually says.",
+    "internal_links": [],
+    "status": "proposed",
+    "proposed_at": "2026-11-30",
+    "publish_after": "2026-12-03",
+    "changes": [
+      {
+        "element": "faq",
+        "proposed": "Reword (do not replace) the existing first FAQ question and its matching FAQPage JSON-LD entry to 'Does playing Block Blast or another block puzzle game before bed help you sleep?' and open the answer by naming Block Blast directly in the first sentence: this applies to Block Blast and any other block puzzle game, not just Dhamaka Blocks — there's no guarantee any single game improves sleep, and results vary by person. Keep the rest of the existing answer (the 'calm, self-paced activity' point and the no-medical-claims framing) unchanged. Apply the same wording in the visible <h2>/<h3> and its <p>.",
+        "reason": "Matches 'does block blast help you sleep' (0 clicks/10 impressions/pos 5.7, 90-day Top queries) — a good position with zero clicks, and the existing answer never names the game the searcher typed, which may be why the snippet doesn't look relevant to them."
+      }
+    ],
+    "evidence": {
+      "first_party": [
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Pages section)",
+          "fetched_at": "2026-11-30",
+          "window": "last 28 days: 2026-10-31 to 2026-11-27",
+          "quote": "/blog/block-puzzle-games-before-bed | 2 | 0 | 196 | 1.0% | 5.5 (Page | Clicks | Prev | Impressions | CTR | Position)",
+          "rows": [
+            { "page": "/blog/block-puzzle-games-before-bed", "clicks": 2, "impressions": 196 }
+          ]
+        },
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Top queries section)",
+          "fetched_at": "2026-11-30",
+          "window": "last 90 days: 2026-08-30 to 2026-11-27",
+          "quote": "does block blast help you sleep | 0 | 10 | 0.0% | 5.7 (Query | Clicks | Impressions | CTR | Position)",
+          "rows": [
+            { "query": "does block blast help you sleep", "clicks": 0, "impressions": 10 }
+          ]
+        }
+      ],
+      "demand_label": "impressions-only",
+      "review_after_weeks": 8,
+      "limits": "A single query with 10 impressions over 90 days on a thin-data property is a small signal; position 5.7 is already strong, so the ceiling on clicks from this one change is limited regardless. The manual digest (2026-11-23) flagged this as a 'new sleep-adjacent query... already covered' and advised against a new topic in the wellness cluster; this proposal is a small wording edit to the existing page, not a new topic, so it does not conflict with that guidance.",
+      "summary": "The page already answers this question in substance but never names 'Block Blast', the brand term the real searcher used, in a position (5.7) good enough that a closer-matching snippet is plausible without any new claim."
+    }
   }
 ]
