@@ -709,8 +709,9 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      Items recorded before the failure stay valid. Never work around a
      failure. This is an unofficial endpoint; the owner accepted the risk that
      automated requests may conflict with Google's terms. Ignore suggestions
-     about solvers, cheats, hacks, MOD APKs or removing ads, and never use
-     them as seeds. Record a suggestion you rely on as a `web-search` item
+     about solvers, cheats, hacks, MOD APKs or getting rid of a game's ads
+     (for example "how to get rid of ads"), and never use them as seeds.
+     Honest "no ads" and "offline" questions stay in scope. Record a suggestion you rely on as a `web-search` item
      with `"signal": "autocomplete"`: `url` is the exact request URL, `quote`
      is "autocomplete for '<seed>': <suggestion text>", `fetched_at` today.
      Autocomplete alone never qualifies a new post (the gate enforces this):
@@ -761,10 +762,14 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
      there is no match). If neither digest is usable, propose nothing that
      needs first-party evidence, including outside-demand posts;
    - for the `unproven` label, supplementary evidence stored as in step 2:
-     at least one item that is not autocomplete (a player question,
-     competitor research or an AI question), or result titles from at least
-     3 different sites. Autocomplete items never count toward this on their
-     own. `scripts/check-queue-gate.js` enforces both;
+     at least one item that is not autocomplete or a result title (such as a
+     player question, competitor research or an AI question), or result
+     titles from at least 3 different sites. Autocomplete items never count
+     toward this on their own. `scripts/check-queue-gate.js` enforces both,
+     counting sites by domain (subdomains and blog platforms count as one
+     site) and requiring `"signal": "result-title"` on any quote that starts
+     with "title:". It cannot tell a page title recorded without that format;
+     record titles only as described in step 2;
    - a pass on the overlap rule below;
    - a narrow, practical scope that answers one question fully.
    Every claim about Dhamaka Blocks must come from "Confirmed game facts".

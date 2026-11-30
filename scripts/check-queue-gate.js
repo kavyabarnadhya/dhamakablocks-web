@@ -153,6 +153,15 @@ function hostOf(url) {
   try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
 }
 const isAutocomplete = (s) => s.signal === 'autocomplete' || hostOf(s.url) === AUTOCOMPLETE_HOST;
+// Registrable domain, roughly: the last two labels, or three under a two-part suffix.
+// Blog platforms (several authors under one domain) count as one site: conservative.
+const TWO_PART_SUFFIXES = new Set(['co.uk', 'org.uk', 'ac.uk', 'co.in', 'org.in', 'com.au', 'co.id', 'com.br', 'co.jp', 'com.sg', 'co.nz', 'com.my']);
+function siteOf(url) {
+  const labels = hostOf(url).replace(/\.$/, '').split('.').filter(Boolean);
+  if (labels.length < 2) return labels.join('.');
+  const two = labels.slice(-2).join('.');
+  return TWO_PART_SUFFIXES.has(two) && labels.length >= 3 ? labels.slice(-3).join('.') : two;
+}
 
 function demandProblems(rec, ev) {
   const p = [];
@@ -194,7 +203,7 @@ function demandProblems(rec, ev) {
     const sup = (Array.isArray(ev.supplementary) ? ev.supplementary : []).filter((s) => s && SUPPLEMENTARY_KINDS.has(s.kind));
     // Autocomplete only supports a question; result titles count only as 3+ distinct sites.
     const plain = sup.filter((s) => !isAutocomplete(s) && s.signal !== 'result-title');
-    const titleHosts = new Set(sup.filter((s) => s.signal === 'result-title').map((s) => hostOf(s.url)).filter(Boolean));
+    const titleHosts = new Set(sup.filter((s) => s.signal === 'result-title').map((s) => siteOf(s.url)).filter(Boolean));
     if (!sup.length) {
       p.push('demand_label "unproven" needs at least one supplementary item (competitor-research, web-search or ai-question) showing the gap');
     } else if (!plain.length && titleHosts.size < 3) {
@@ -277,6 +286,7 @@ function proposalShapeProblems(rec, policy) {
         if (it.signal !== undefined && !SIGNALS.has(it.signal)) p.push(`${at}.signal must be one of ${[...SIGNALS].join('/')}`);
         if (hostOf(it.url) === AUTOCOMPLETE_HOST && it.signal !== 'autocomplete') p.push(`${at}.signal must be "autocomplete" for an autocomplete request`);
         if (it.signal === 'autocomplete' && hostOf(it.url) !== AUTOCOMPLETE_HOST) p.push(`${at}: an autocomplete item's url must be the ${AUTOCOMPLETE_HOST} request`);
+        if (/^\s*title:/i.test(String(it.quote || '')) && it.signal !== 'result-title') p.push(`${at}.signal must be "result-title" for a quoted page title`);
       });
     }
     if (!DEMAND_LABELS.has(ev.demand_label)) p.push(`evidence.demand_label must be one of ${[...DEMAND_LABELS].join('/')}`);

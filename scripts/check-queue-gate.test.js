@@ -243,6 +243,10 @@ test('unproven: autocomplete alone never qualifies, and result titles need 3 dif
   assert.ok(has(validate(only([ac])), /not autocomplete, or result titles from at least 3 different sites/));
   assert.ok(has(validate(only([ac, title('a.com'), title('www.a.com'), title('b.com')])), /at least 3 different sites/), 'www. is the same site');
   assert.deepEqual(validate(only([ac, title('a.com'), title('b.com'), title('c.org')])), []);
+  assert.ok(has(validate(only([title('a.example.com'), title('b.example.com'), title('c.example.com')])), /at least 3 different sites/), 'subdomains of one domain are one site');
+  assert.ok(has(validate(only([title('x.blogspot.com'), title('y.blogspot.com'), title('b.com')])), /at least 3 different sites/), 'one blog platform is one site');
+  assert.deepEqual(validate(only([title('a.co.uk'), title('b.co.uk'), title('c.com')])), [], 'two-part suffixes are handled');
+  assert.ok(has(validate(only([{ ...title('a.com'), signal: undefined }])), /signal must be "result-title"/), 'an unlabelled title is caught');
   assert.deepEqual(validate(only([ac, { kind: 'competitor-research', url: 'https://example.com/c', fetched_at: '2026-11-18', quote: 'Three competitor pages rank for this question; the site has none.' }])), []);
   assert.ok(has(validate(only([{ ...ac, signal: undefined }])), /signal must be "autocomplete"/), 'an autocomplete URL must be labelled');
   assert.ok(has(validate(only([{ ...title('a.com'), signal: 'autocomplete' }])), /autocomplete item's url/));
