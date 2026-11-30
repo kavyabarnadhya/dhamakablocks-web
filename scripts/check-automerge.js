@@ -255,8 +255,10 @@ function main(argv) {
   else if (cfg.enabled !== true) problems.push(`auto-merge is switched off in ${CONFIG_PATH} (owner's pause switch)`);
   if (kind === 'post' || kind === 'edit') {
     const cap = kind === 'post' ? cfg.max_post_merges_per_7_days : cfg.max_edit_merges_per_7_days;
+    const label = kind === 'post' ? 'new-post' : 'edit';
     const n = recentMerges(root, base, now, kind);
-    if (n >= cap) problems.push(`${n} ${kind === 'post' ? 'new-post' : 'edit'} PRs merged in the last 7 days (cap ${cap})`);
+    if (!Number.isInteger(cap) || cap < 0) problems.push(`the ${label} cap in ${CONFIG_PATH} is not a whole number: nothing of this kind is merged`);
+    else if (n >= cap) problems.push(`${label} cap reached: ${n} merged in the last 7 days (cap ${cap})`);
   }
   const topFile = `blog/${cfg.top_page}.html`;
   if (kind === 'edit' && files.some((f) => f.path === topFile)) {

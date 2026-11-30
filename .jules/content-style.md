@@ -272,7 +272,7 @@ batches, and the owner approves a batch by merging it:
 4. **Write.** On each run the routine lists approved entries with
    `node scripts/check-queue-gate.js --approved --github` (see "Writing an
    approved entry") and writes up to 3 of them, each as its own PR.
-5. **Self-merge each article PR** once it passes the self-merge gate. The
+5. **Self-merge each content PR** once it passes the self-merge gate. The
    owner can review, change or close any PR before that, and reads a weekly
    summary.
 
@@ -602,8 +602,9 @@ than leaving it to accumulate. Do not delete a page yourself.
 
 Run when there is no open `content/queue-refresh-*` PR (an open one is still
 going through the self-merge gate, see step 3 of "How the content loop works")
-and fewer than 4 approved new posts are still unwritten (approved edits do
-not hold research back; they have their own weekly limit). An entry counts as
+and fewer than 4 approved new posts are still unwritten (count the entries
+with `"type": "post"` in the `--approved --github` output; approved edits do
+not hold research back, they have their own weekly limit). An entry counts as
 written once its PR is open or merged. Research produces proposals only:
 
 1. Read the automated digest and the manual digest as described in "Data

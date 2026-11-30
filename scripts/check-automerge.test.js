@@ -224,5 +224,17 @@ test('CLI: new posts and edits have separate weekly caps; reverts are not capped
   r.g('checkout', '-q', 'main');
   r.g('merge', '-q', '--no-ff', '-m', 'Merge pull request #3 from kavyabarnadhya/content/edit-alpha-post', 'content/edit-alpha-post');
   editBranch(r, 'content/edit-alpha-post-2', 'blog/alpha-post.html', (s) => s.replace('Beta guide</a>', 'Beta guide two</a>'));
-  assert.match(run(r.root, 'content/edit-alpha-post-2').stderr, /1 edit PRs merged in the last 7 days \(cap 1\)/);
+  assert.match(run(r.root, 'content/edit-alpha-post-2').stderr, /edit cap reached: 1 merged in the last 7 days \(cap 1\)/);
+  // the post cap: the merged edit and revert do not count, the merged post does
+  r.g('checkout', '-q', 'main');
+  r.g('checkout', '-q', '-b', 'content/post-two');
+  fs.writeFileSync(path.join(r.root, 'content-queue.json'), '[3]');
+  r.g('commit', '-q', '-am', 'z');
+  assert.match(run(r.root, 'content/post-two').stderr, /new-post cap reached: 1 merged in the last 7 days \(cap 1\)/);
+});
+
+test('CLI: a cap that is not a whole number blocks that kind instead of lifting the cap', () => {
+  const r = repo({ ...ON, max_edit_merges_per_7_days: null });
+  editBranch(r, 'content/edit-alpha-post', 'blog/alpha-post.html', (s) => s.replace('Beta</a>', 'Beta guide</a>'));
+  assert.match(run(r.root, 'content/edit-alpha-post').stderr, /edit cap in \.jules\/automerge\.json is not a whole number/);
 });
