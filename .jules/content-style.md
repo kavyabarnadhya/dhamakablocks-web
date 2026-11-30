@@ -270,7 +270,7 @@ batches, and the owner approves a batch by merging it:
    and the next weekly summary. An open batch PR blocks a new batch (see "Topic
    research").
 4. **Write.** On each run the routine lists approved entries with
-   `node scripts/check-queue-gate.js --approved --prs <file>` (see "Writing an
+   `node scripts/check-queue-gate.js --approved --github` (see "Writing an
    approved entry") and writes up to 2 of them, each as its own PR.
 5. **Self-merge each article PR** once it passes the self-merge gate. The
    owner can review, change or close any PR before that, and reads a weekly
@@ -357,20 +357,41 @@ Writing an approved edit follows "Editing an existing post" above (dates,
 existing fact correct against "Confirmed game facts", keep the URL, and do not
 remove FAQ items or sections that earn impressions unless the entry says so.
 
+## GitHub commands (REST only; added 2026-11-30)
+
+Claude Code cloud sessions refuse GitHub GraphQL, so gh porcelain (`gh pr
+list`, `gh pr view`, `gh pr create`, `gh pr diff`, `gh pr comment`, `gh pr
+merge`) fails, and `gh auth status` reports "The token in GH_TOKEN is invalid"
+even when REST calls work. Use only `gh api` (REST). With
+`R=kavyabarnadhya/dhamakablocks-web`:
+- Check access: `gh api repos/$R --jq .full_name`. Do not use `gh auth
+  status`. Stop and report only if this call fails.
+- Open PRs on a branch: `gh api "repos/$R/pulls?state=open&head=kavyabarnadhya:<branch>" --jq '.[].number'`.
+- Open a PR after pushing its branch: `gh api repos/$R/pulls -f title='<title>'
+  -f head='<branch>' -f base=main -F body=@<file> --jq .number` (prints the
+  PR number).
+- A PR's diff: `gh api repos/$R/pulls/<n> -H "Accept: application/vnd.github.diff"`.
+- A PR's head commit: `gh api repos/$R/pulls/<n> --jq .head.sha`.
+- Check runs on a commit: `gh api "repos/$R/commits/<sha>/check-runs?per_page=100" --jq '.check_runs[] | [.name,.status,.conclusion] | @tsv'`.
+- Comment on a PR: `gh api repos/$R/issues/<n>/comments -F body=@<file>`.
+- Merge, pinned to the reviewed head (GitHub refuses if the head moved):
+  `gh api -X PUT repos/$R/pulls/<n>/merge -f merge_method=merge -f sha=<reviewed sha>`.
+- PRs merged recently: `gh api "repos/$R/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100"`,
+  using each PR's `merged_at` and `head.ref`.
+Never write a PR list or an approval file by hand.
+
 ## Writing an approved entry
 
 1. Find what is approved:
    ```
-   gh pr list --repo kavyabarnadhya/dhamakablocks-web --state merged --base main --limit 50 \
-     --json number,headRefName,baseRefName,mergedBy,mergeCommit > /tmp/merged-prs.json
-   node scripts/check-queue-gate.js --approved --prs /tmp/merged-prs.json
+   node scripts/check-queue-gate.js --approved --github
    ```
+   The script reads the merged batch PRs itself through `gh api`.
    Only entries in `approved` may be written. The check accepts only
    `content/queue-refresh-*` PRs merged into `main` by `kavyabarnadhya`, only
    entries that PR added or changed, and only while each is unchanged since.
-2. Skip any approved entry that already has an open PR
-   (`gh pr list --state open --head content/post-<slug>` or
-   `content/edit-<target>`).
+2. Skip any approved entry that already has an open PR on
+   `content/post-<slug>` or `content/edit-<target>` (see "GitHub commands").
 3. Write up to 2 per run. Weekly target (owner decision, 2026-11-27): 3 new
    posts and 1 page edit. Before choosing each entry, count the
    `content/post-*`, `content/edit-*` and `content/revert-*` PRs merged into
@@ -425,7 +446,7 @@ ALL of these hold:
    in `.jules/automerge.json` (read from `main`), and the content lint.
 3. **An independent review says PASS.** Start a sub-agent (Task tool) on a
    different model from the writer (Opus if you are Sonnet, Sonnet otherwise).
-   Give it only the PR diff (`gh pr diff <n>`) and this file's path (for a
+   Give it only the PR diff (see "GitHub commands") and this file's path (for a
    `content/queue-refresh-*` PR, also the `blog/` folder, so it can open every
    post named in an `overlap_check`), and none of
    your own reasoning. Ask it to check facts against "Confirmed game facts",
@@ -437,9 +458,9 @@ ALL of these hold:
 4. Post the review as a PR comment headed `## Independent review (automated)`
    with the verdict, what was checked and what was fixed.
 5. Merge with
-   `gh pr merge <n> --merge --match-head-commit <sha-that-was-reviewed>`.
+   `gh api -X PUT repos/kavyabarnadhya/dhamakablocks-web/pulls/<n>/merge -f merge_method=merge -f sha=<sha-that-was-reviewed>`.
    Always use a merge commit: the weekly cap and `--approved` read merge
-   commits. Never use `--admin`, never bypass a failing check, and never merge a
+   commits. Never bypass a failing check or a branch rule, and never merge a
    PR whose head changed after the review.
 
 Caps (in `.jules/automerge.json`): at most 4 article PRs (post/edit/revert)
@@ -764,10 +785,9 @@ so after a run writes 2 of 4 waiting entries, research runs in that same run. Re
 
 After committing the new post and opening its PR (or the queue-refresh PR),
 run a self-review pass and post the findings as a comment on that same PR.
-`gh pr create`'s own output is just a URL, not a labeled PR number — get the
-number explicitly with `gh pr view --head <your-branch-name> --json number
--q .number` right after creating the PR, then use that number:
-`gh pr comment <number> --body "..."`. Do not skip the self-review even
+Open the PR with the `gh api ... pulls ... --jq .number` command in "GitHub
+commands", which prints its number, and post the comment with the comment
+command there. Do not skip the self-review even
 though you already tried to follow the rules while writing — this is a
 second, explicit check, not a formality:
 
