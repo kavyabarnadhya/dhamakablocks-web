@@ -241,7 +241,8 @@
     "intent": "cara bermain sudoku di block blast, cara main sudoku di block blast, blockudoku vs block blast",
     "angle": "This page already ranks #1 for several Indonesian-language queries asking how to play the sudoku-style rule, but gets zero clicks on real impressions -- the English snippet likely doesn't look relevant to those searchers. An FAQ item naming the question directly (in Indonesian) with a short English answer gives Google text to show as a more relevant snippet and lets non-English searchers recognize the page answers their question.",
     "internal_links": [],
-    "status": "proposed",
+    "status": "published",
+    "published_at": "2026-11-30",
     "proposed_at": "2026-11-26",
     "publish_after": "2026-11-30",
     "changes": [
