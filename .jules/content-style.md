@@ -53,9 +53,10 @@ changes until they reach production and this list is updated.
   default), Citrine (125 coins). Signature tier: Midnight (400), Peacock
   (600), Sunset (900), Frost (1,200). Prestige tier: Monsoon (2,400 coins, or
   free from the 100-day chest) and Aurora (not purchasable; free from the
-  30-day chest). Plus a limited-time Diwali theme (signature tier, 125
-  coins), on sale only from 5 November to 11 November 2026 (IST) and kept
-  permanently by players who bought it; it is no longer for sale.
+  30-day chest). Plus a festival Diwali theme (signature tier, 125
+  coins) in its own festival section of the shop; since v2.9.2 it stays
+  purchasable after the 5-11 November 2026 event, and owned is permanent.
+  Event coin rewards were limited to that window.
 - Theme/branding: Indian festive aesthetic — saffron, gold, peacock green;
   rangoli-inspired visuals; Indian percussion sound effects. Built by
   Dhamaka Games, an Indian studio. Score-sharing card formatted for WhatsApp.
