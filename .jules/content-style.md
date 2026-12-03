@@ -8,12 +8,17 @@ claim in the draft against this file before merging.
 
 ## Confirmed game facts (safe to assert)
 
-Source: the production build, `v2.9.1` (versionCode 35, tag `v2.9.1` in
-`kavyabarnadhya/dhamaka-blocks`, live on Play production since 2026-10-31 in a
-staged rollout that RELEASES.md last recorded at 20%; say "live", not "100%").
-Checked against that code on 2026-11-25. Builds on open
-testing only (v2.9.2, v2.9.3) are not production: do not describe their
-changes until they reach production and this list is updated.
+Source: the production build, `v2.9.4` (versionCode 38, tag `v2.9.4` in
+`kavyabarnadhya/dhamaka-blocks`), live on Play production since 2026-12-01 in
+a staged rollout that RELEASES.md records at 50% (a maintainer report, not
+read from Play Console); players not yet updated stay on `v2.9.1`. Say
+"live", not "100%". Checked against the `v2.9.4` code on 2026-12-03. For
+players, 2.9.2 to 2.9.4 changed only the Diwali theme's sale (below), the
+review prompt (below), the near-milestone reminder's wording and consent
+timing for ads and analytics; scoring, pieces, levels, boosters and coins
+are unchanged. Builds on open testing only are not production: do not
+describe their changes until they reach production and this list is
+updated.
 
 - Platform: Android, via Google Play Store. App ID:
   `com.dhamakagames.dhamakablocks`. Free to install, free to play.
@@ -57,6 +62,9 @@ changes until they reach production and this list is updated.
   coins) in its own festival section of the shop; since v2.9.2 it stays
   purchasable after the 5-11 November 2026 event, and owned is permanent.
   Event coin rewards were limited to that window.
+- Review prompt (from v2.9.4): after a new personal best, the game may ask
+  Google Play to show its in-app review card. Google decides whether the card
+  appears; never say the game always asks, or never asks, for a review.
 - Theme/branding: Indian festive aesthetic — saffron, gold, peacock green;
   rangoli-inspired visuals; Indian percussion sound effects. Built by
   Dhamaka Games, an Indian studio. Score-sharing card formatted for WhatsApp.
