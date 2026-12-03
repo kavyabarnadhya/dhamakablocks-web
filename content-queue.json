@@ -749,5 +749,295 @@
       "limits": "Both rows are thin (4-6 impressions over 90 days); 'best puzzle game apps 2026 in india' already sits at a strong position (2.8), so the ceiling on added clicks from one FAQ item is limited regardless.",
       "summary": "Two near-verbatim 'most popular/best puzzle apps in India' queries land on this page at strong positions with zero clicks; the page doesn't yet answer the question in FAQ form."
     }
+  },
+  {
+    "slug": "is-block-blast-rigged",
+    "title": "Is Block Blast Rigged? What's Actually Known, and Why Some Hands Feel Impossible",
+    "intent": "is block blast rigged, block blast impossible pieces, can you always win block blast",
+    "angle": "Answer first: there is no confirmed proof either way. In October 2026 a developer's decompilation of Block Blast was reported (The Star, 28 Oct 2026) as suggesting the game loop is tuned around ads; the studio's public response described extensive A/B testing. Report both only as attributed claims, never as fact, and do not name the individual developer. Then explain, with Dhamaka Blocks' own documented rules from \"Confirmed game facts\", why a hand can be unplaceable without anyone rigging it: the game ends only when none of the 3 tray pieces fit, 15 fixed shapes that cannot be rotated, the 3x3 square from Level 2, and relief pieces getting rarer at higher levels; then practical board habits that keep space open (links below). Never claim Dhamaka Blocks' piece dealing is audited, fair-guaranteed or 'never rigged' beyond those documented rules; never repeat ad-revenue figures; one worked example only if it uses listed values.",
+    "internal_links": [
+      "block-puzzle-high-score-when-stuck",
+      "block-puzzle-common-mistakes",
+      "how-to-play-dhamaka-blocks"
+    ],
+    "status": "proposed",
+    "proposed_at": "2026-12-03",
+    "publish_after": "2026-12-07",
+    "evidence": {
+      "first_party": [
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Top queries section)",
+          "fetched_at": "2026-11-30",
+          "window": "last 90 days: 2026-08-30 to 2026-11-27",
+          "quote": "No query in the Top queries table (90 days) contains 'rigged', 'impossible', 'unfair' or 'always win': 0 rows, so 0 clicks and 0 impressions for this topic.",
+          "rows": []
+        }
+      ],
+      "supplementary": [
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/10/28/is-block-blast-rigged-a-developer-decompiled-the-viral-game-to-find-out",
+          "fetched_at": "2026-12-03",
+          "quote": "title: Is Block Blast rigged? A developer decompiled the viral game to find out (search: is block blast rigged)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://playgama.com/blog/game-faqs/why-do-people-think-block-blast-is-rigged/",
+          "fetched_at": "2026-12-03",
+          "quote": "title: Why do people think Block Blast is rigged? (search: is block blast rigged)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://criticalhits.com.br/games/block-blast-e-acusado-de-manipular-partidas-para-provocar-derrotas/",
+          "fetched_at": "2026-12-03",
+          "quote": "title: Block Blast é acusado de manipular partidas para provocar derrotas (search: is block blast rigged)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://playgama.com/blog/game-faqs/why-does-block-blast-sometimes-give-impossible-blocks/",
+          "fetched_at": "2026-12-03",
+          "quote": "title: Why does Block Blast sometimes give impossible blocks? (search: does block blast give you impossible pieces on purpose)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "autocomplete",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20blast%20can%20you",
+          "fetched_at": "2026-12-03",
+          "quote": "autocomplete for 'block blast can you': block blast can you always win; can block blast give you impossible combinations"
+        }
+      ],
+      "demand_label": "unproven",
+      "review_after_weeks": 8,
+      "limits": "No first-party rows for this topic. The signal is outside demand: news and blog pages from at least 3 different sites are titled for the question, and autocomplete suggests related questions. The rigging claim itself is an unverified allegation from one decompilation, so the post can only report it with attribution; nothing here measures how many people search for it.",
+      "summary": "Several unrelated sites (a Malaysian newspaper, a Brazilian games site and a games blog) have pages titled for 'is Block Blast rigged', and autocomplete suggests 'can you always win' and 'impossible combinations'; no existing post on this site answers it."
+    },
+    "overlap_check": {
+      "result": "distinct",
+      "checked_against": [
+        "1010-vs-block-blast",
+        "best-block-puzzle-games-for-kids-family",
+        "best-offline-block-puzzle-games",
+        "block-blast-alternatives",
+        "block-puzzle-common-mistakes",
+        "block-puzzle-games-before-bed",
+        "block-puzzle-games-cloud-save-no-lost-progress",
+        "block-puzzle-games-for-focus-concentration",
+        "block-puzzle-games-india",
+        "block-puzzle-games-low-storage-small-size",
+        "block-puzzle-games-no-ads",
+        "block-puzzle-high-score-when-stuck",
+        "block-puzzle-screen-time-digital-wellbeing",
+        "block-puzzle-stress-relief-no-timer",
+        "blockudoku-vs-block-blast",
+        "combo-multipliers-block-puzzle",
+        "dhamaka-blocks-cloud-save-leaderboards-update",
+        "dhamaka-blocks-coins-boosters-update",
+        "dhamaka-blocks-daily-reward-streak-guide",
+        "dhamaka-blocks-play-games-swap-update",
+        "dhamaka-blocks-tips-and-tricks",
+        "how-to-increase-score-dhamaka-blocks",
+        "how-to-play-dhamaka-blocks",
+        "is-block-puzzle-good-for-your-brain",
+        "is-dhamaka-blocks-free-safe-offline",
+        "made-in-india-mobile-games",
+        "tetris-vs-block-puzzle-games",
+        "woodoku-vs-block-blast"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "Grepped all existing posts for 'rigged', 'impossible', 'unfair' and 'on purpose'. The only hits are unrelated: combo-multipliers-block-puzzle has the h2 'How Do You Keep the Streak Alive on Purpose?' (about combos), and block-puzzle-screen-time-digital-wellbeing has a paragraph starting 'What's usually behind screen-time guilt' (about session length). block-puzzle-high-score-when-stuck covers getting unstuck on a full board, not whether the game deals unfair pieces. Distinct; the new post links to it."
+    }
+  },
+  {
+    "slug": "can-you-win-real-money-block-puzzle-games",
+    "title": "Can You Win Real Money Playing Block Puzzle Games? What to Check First",
+    "intent": "block puzzle win real money, block puzzle real money legit, can block blast earn real money",
+    "angle": "Answer first: ordinary free block puzzle games, Dhamaka Blocks included, pay nothing. Dhamaka Blocks has no in-app purchases and its coins cannot be bought or exchanged for money or prizes (\"Confirmed game facts\"); it is free and shows ads. Separate 'win real money' block puzzle apps exist; describe them only as what their own store listings state (for example paid-entry skill tournaments, availability varying by region, 17+ age ratings), with the date checked, never as verified. Then a practical, hedged checklist before trying one: whether real-money skill games are legal where you live, entry fees and withdrawal terms, whether reviews describe successful withdrawals, never paying to unlock a withdrawal, and installing only from the official store. No claims that any named app is a scam or is legit; no install links to real-money apps.",
+    "internal_links": [
+      "is-dhamaka-blocks-free-safe-offline",
+      "block-puzzle-games-no-ads",
+      "best-block-puzzle-games-for-kids-family"
+    ],
+    "status": "proposed",
+    "proposed_at": "2026-12-03",
+    "publish_after": "2026-12-07",
+    "evidence": {
+      "first_party": [
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Top queries section)",
+          "fetched_at": "2026-11-30",
+          "window": "last 90 days: 2026-08-30 to 2026-11-27",
+          "quote": "No query in the Top queries table (90 days) contains 'money', 'cash', 'earn' or 'win real': 0 rows, so 0 clicks and 0 impressions for this topic.",
+          "rows": []
+        }
+      ],
+      "supplementary": [
+        {
+          "kind": "competitor-research",
+          "url": "https://apps.apple.com/app/id1669814167",
+          "fetched_at": "2026-12-03",
+          "quote": "paraphrase of: App Store search results show many block puzzle apps marketed around cash prizes, with titles such as 'Block Puzzle Win Real Money', 'Block Cash: Win Real Money' and 'Blocks Blast: Win Real Money' (titles as shown in search results on 2026-12-03)."
+        },
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://www.thebudgetdiet.com/blockolot-review",
+          "fetched_at": "2026-12-03",
+          "quote": "title: Blockolot Review – Is This Cash Puzzle Game Legit? (search: block puzzle win real money legit review)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://www.aol.com/cube-cube-legit-full-game-161045914.html",
+          "fetched_at": "2026-12-03",
+          "quote": "title: Is Cube Cube Legit? Our Full Game Review (search: block puzzle games that pay real money legit or scam)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "autocomplete",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20puzzle%20real%20money",
+          "fetched_at": "2026-12-03",
+          "quote": "autocomplete for 'block puzzle real money': block puzzle win real money legit; block puzzle real money app"
+        },
+        {
+          "kind": "web-search",
+          "signal": "autocomplete",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20blast%20can",
+          "fetched_at": "2026-12-03",
+          "quote": "autocomplete for 'block blast can': block blast can earn real money; block blast does it pay"
+        }
+      ],
+      "demand_label": "unproven",
+      "review_after_weeks": 8,
+      "limits": "No first-party rows for this topic. The signal is outside demand: competitor apps market themselves on this exact phrase, two review sites have pages asking whether such apps are legit, and autocomplete offers several 'real money' and 'legit' suggestions. Facts about real-money apps come only from their own listings and are not verified; the post must stay a cautious checklist, not a recommendation.",
+      "summary": "Many block puzzle apps are marketed on 'win real money', review sites ask whether they are legit, and autocomplete suggests 'block puzzle win real money legit' and 'block blast can earn real money'; no existing post on this site covers money or prizes."
+    },
+    "overlap_check": {
+      "result": "distinct",
+      "checked_against": [
+        "1010-vs-block-blast",
+        "best-block-puzzle-games-for-kids-family",
+        "best-offline-block-puzzle-games",
+        "block-blast-alternatives",
+        "block-puzzle-common-mistakes",
+        "block-puzzle-games-before-bed",
+        "block-puzzle-games-cloud-save-no-lost-progress",
+        "block-puzzle-games-for-focus-concentration",
+        "block-puzzle-games-india",
+        "block-puzzle-games-low-storage-small-size",
+        "block-puzzle-games-no-ads",
+        "block-puzzle-high-score-when-stuck",
+        "block-puzzle-screen-time-digital-wellbeing",
+        "block-puzzle-stress-relief-no-timer",
+        "blockudoku-vs-block-blast",
+        "combo-multipliers-block-puzzle",
+        "dhamaka-blocks-cloud-save-leaderboards-update",
+        "dhamaka-blocks-coins-boosters-update",
+        "dhamaka-blocks-daily-reward-streak-guide",
+        "dhamaka-blocks-play-games-swap-update",
+        "dhamaka-blocks-tips-and-tricks",
+        "how-to-increase-score-dhamaka-blocks",
+        "how-to-play-dhamaka-blocks",
+        "is-block-puzzle-good-for-your-brain",
+        "is-dhamaka-blocks-free-safe-offline",
+        "made-in-india-mobile-games",
+        "tetris-vs-block-puzzle-games",
+        "woodoku-vs-block-blast"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "Grepped all existing posts for 'real money', 'real cash', 'win cash', 'withdraw', 'cash prize' and 'in-app purchase': zero matches. is-dhamaka-blocks-free-safe-offline covers whether Dhamaka Blocks is free and safe, not money-paying apps; best-block-puzzle-games-for-kids-family covers family safety checks, not cash prizes. Distinct; the new post links to both."
+    }
+  },
+  {
+    "slug": "can-you-rotate-pieces-block-puzzle",
+    "title": "Can You Rotate Pieces in Block Puzzle Games? How to Plan Without Rotation",
+    "intent": "can you rotate pieces in block puzzle, block blast rotate pieces, block puzzle turn pieces",
+    "angle": "Answer first: in Dhamaka Blocks, no. Its 15 fixed shapes are placed exactly as they appear in the tray, and mirrored L and Z pieces are separate pieces rather than rotations (\"Confirmed game facts\"). Block Blast is commonly described the same way (hedged), while some other block games advertise rotation as a feature (described only as their listings state). Contrast briefly with Tetris, where you rotate the falling piece, linking the existing comparison. Then practical planning without rotation: read all 3 tray pieces before placing, keep space for long bars and the 3x3 square, and when a shape cannot fit, the SWAP booster (35 coins) replaces one tray piece you choose with a new piece that fits the board where possible. No claims that any game is better for having or lacking rotation.",
+    "internal_links": [
+      "tetris-vs-block-puzzle-games",
+      "dhamaka-blocks-tips-and-tricks",
+      "how-to-play-dhamaka-blocks"
+    ],
+    "status": "proposed",
+    "proposed_at": "2026-12-03",
+    "publish_after": "2026-12-07",
+    "evidence": {
+      "first_party": [
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Top queries section)",
+          "fetched_at": "2026-11-30",
+          "window": "last 90 days: 2026-08-30 to 2026-11-27",
+          "quote": "No query in the Top queries table (90 days) contains 'rotat' or 'turn': 0 rows, so 0 clicks and 0 impressions for this topic.",
+          "rows": []
+        }
+      ],
+      "supplementary": [
+        {
+          "kind": "competitor-research",
+          "url": "https://apps.apple.com/us/app/id6739025825",
+          "fetched_at": "2026-12-03",
+          "quote": "paraphrase of: App Store results for rotation in block games show separate apps built around it, with titles such as 'Block Puzzle Rotate', 'Rotate Blocks' and 'Block Puzzle: Twist Blast' (titles as shown in search results on 2026-12-03), which suggests rotation is a feature players look for."
+        },
+        {
+          "kind": "web-search",
+          "signal": "autocomplete",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20blast%20rotate",
+          "fetched_at": "2026-12-03",
+          "quote": "autocomplete for 'block blast rotate': block blast rotate shapes; block blast rotate pieces; block blast turn pieces"
+        },
+        {
+          "kind": "web-search",
+          "signal": "autocomplete",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20blast%20can%20you",
+          "fetched_at": "2026-12-03",
+          "quote": "autocomplete for 'block blast can you': block blast can you rotate"
+        }
+      ],
+      "demand_label": "unproven",
+      "review_after_weeks": 8,
+      "limits": "No first-party rows for this topic. The signal is outside demand: several rotation-focused competitor apps and three separate autocomplete suggestions about rotating or turning pieces. No search volume is known, and Block Blast's own rules are not documented officially, so anything about it stays hedged.",
+      "summary": "Autocomplete suggests 'block blast can you rotate', 'rotate pieces' and 'turn pieces', and several competitor apps are built around rotation; no existing post answers whether block puzzle pieces can be rotated."
+    },
+    "overlap_check": {
+      "result": "distinct",
+      "checked_against": [
+        "1010-vs-block-blast",
+        "best-block-puzzle-games-for-kids-family",
+        "best-offline-block-puzzle-games",
+        "block-blast-alternatives",
+        "block-puzzle-common-mistakes",
+        "block-puzzle-games-before-bed",
+        "block-puzzle-games-cloud-save-no-lost-progress",
+        "block-puzzle-games-for-focus-concentration",
+        "block-puzzle-games-india",
+        "block-puzzle-games-low-storage-small-size",
+        "block-puzzle-games-no-ads",
+        "block-puzzle-high-score-when-stuck",
+        "block-puzzle-screen-time-digital-wellbeing",
+        "block-puzzle-stress-relief-no-timer",
+        "blockudoku-vs-block-blast",
+        "combo-multipliers-block-puzzle",
+        "dhamaka-blocks-cloud-save-leaderboards-update",
+        "dhamaka-blocks-coins-boosters-update",
+        "dhamaka-blocks-daily-reward-streak-guide",
+        "dhamaka-blocks-play-games-swap-update",
+        "dhamaka-blocks-tips-and-tricks",
+        "how-to-increase-score-dhamaka-blocks",
+        "how-to-play-dhamaka-blocks",
+        "is-block-puzzle-good-for-your-brain",
+        "is-dhamaka-blocks-free-safe-offline",
+        "made-in-india-mobile-games",
+        "tetris-vs-block-puzzle-games",
+        "woodoku-vs-block-blast"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "Grepped all existing posts for 'rotat'. tetris-vs-block-puzzle-games mentions rotation only for Tetris: its paragraph starting 'The core difference is how pieces enter the board' and its FAQ answer starting 'No, they're related but not the same' say Tetris pieces are rotated, without saying whether block puzzle pieces can be. block-blast-alternatives uses 'rotation' only in the sense of 'adding a second block puzzle to your rotation'. The question is not answered anywhere; the new post links to the Tetris comparison."
+    }
   }
 ]
