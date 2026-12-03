@@ -11,12 +11,15 @@ claim in the draft against this file before merging.
 Source: the production build, `v2.9.4` (versionCode 38, tag `v2.9.4` in
 `kavyabarnadhya/dhamaka-blocks`), live on Play production since 2026-12-01 in
 a staged rollout that RELEASES.md records at 50% (a maintainer report, not
-read from Play Console); players not yet updated stay on `v2.9.1`. Say
-"live", not "100%". Checked against the `v2.9.4` code on 2026-12-03. For
-players, 2.9.2 to 2.9.4 changed only the Diwali theme's sale (below), the
-review prompt (below), the near-milestone reminder's wording and consent
-timing for ads and analytics; scoring, pieces, levels, boosters and coins
-are unchanged. Builds on open testing only are not production: do not
+read from Play Console); players not yet updated stay on an earlier version
+(the exact mix is not recorded). Say "live", not "100%". Checked against the
+`v2.9.4` code on 2026-12-03. Player-visible changes since 2.9.1 were limited
+to: the Diwali theme's sale and a separate "Festival themes" section in the
+shop (below), the review prompt (below), the near-milestone reminder's
+wording, and ads and analytics waiting for the player's consent at start-up.
+Scoring, pieces, levels, boosters and coins are unchanged. Do not turn the
+consent change into a privacy or compliance claim (for example "no data is
+collected before consent"); `privacy.html` is the only place for that. Builds on open testing only are not production: do not
 describe their changes until they reach production and this list is
 updated.
 
@@ -60,11 +63,23 @@ updated.
   free from the 100-day chest) and Aurora (not purchasable; free from the
   30-day chest). Plus a festival Diwali theme (signature tier, 125
   coins) in its own festival section of the shop; since v2.9.2 it stays
-  purchasable after the 5-11 November 2026 event, and owned is permanent.
-  Event coin rewards were limited to that window.
-- Review prompt (from v2.9.4): after a new personal best, the game may ask
-  Google Play to show its in-app review card. Google decides whether the card
-  appears; never say the game always asks, or never asks, for a review.
+  purchasable after the 5-11 November 2026 event (never before 5 November
+  2026), and owned is permanent. Players still on an older version see the
+  earlier event-only sale. Event coin rewards were limited to that window.
+- Review prompt (from v2.9.4): rarely, after a returning player beats an
+  earlier best score with 200 points or more, the game may ask Google Play to
+  show its in-app review card: never on the first day or two after install,
+  at most 3 times ever, at least 120 days apart, and only in Play-installed
+  copies. Google decides whether the card appears. Never say the game asks
+  after every personal best, or that it never asks.
+- Pieces: 15 fixed shapes (a single cell; straight bars of 2, 3 and 4 cells,
+  horizontal or vertical; a 5-cell horizontal bar; 2x2 and 3x3 squares; L,
+  mirrored L, T, Z and mirrored Z). Each piece is placed exactly as it appears in the tray: pieces cannot be
+  rotated or flipped.
+- No in-app purchases and no real-money rewards: coins are earned only by
+  playing (score, daily rewards, milestone chests and small extras), cannot be
+  bought, and cannot be exchanged for money or prizes. The game is free and
+  shows ads (never say ad-free).
 - Theme/branding: Indian festive aesthetic — saffron, gold, peacock green;
   rangoli-inspired visuals; Indian percussion sound effects. Built by
   Dhamaka Games, an Indian studio. Score-sharing card formatted for WhatsApp.
