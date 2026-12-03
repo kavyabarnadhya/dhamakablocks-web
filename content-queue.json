@@ -625,7 +625,7 @@
     "slug": "block-blast-vs-block-blast-plus",
     "title": "Block Blast vs Block Blast+: What's Actually Different?",
     "intent": "difference between block blast and block blast +, block blast plus, is block blast + the same as block blast",
-    "angle": "A separate, newer app on the App Store shares the \"Block Blast\" name but is a different build from a different, individual developer (its own listing describes a 9x9 grid versus Block Blast!'s 8x8, a much smaller file size, and a different data-collection claim). The one real query asking for the difference gets impressions with zero clicks, and no existing post on this site mentions a \"+\" variant at all. Scope note: both apps are iOS App Store listings, and Dhamaka Blocks is Android-only, so this post has nothing first-hand to add about Dhamaka Blocks -- it is a narrow factual comparison of two other apps, written honestly about how thin that is (see evidence.limits).",
+    "angle": "A separate app on the App Store shares the \"Block Blast\" name but is a different build from a different, individual developer (its own listing describes a 9x9 grid versus Block Blast!'s 8x8, a much smaller file size, and a different data-collection claim). The one real query asking for the difference gets impressions with zero clicks, and no existing post on this site mentions a \"+\" variant at all. Scope note: both apps are iOS App Store listings, and Dhamaka Blocks is Android-only, so this post has nothing first-hand to add about Dhamaka Blocks -- it is a narrow factual comparison of two other apps, written honestly about how thin that is (see evidence.limits). Writing notes: say near the top that both apps are iOS App Store listings and that Dhamaka Blocks is an Android game; give every figure about either app (grid size, file size, data-collection statement, developer) as what its store listing states, with the date it was checked, never as verified fact.",
     "internal_links": [
       "block-blast-alternatives",
       "1010-vs-block-blast",
@@ -664,7 +664,7 @@
       "demand_label": "impressions-only",
       "review_after_weeks": 8,
       "limits": "A single query row with only 7 impressions over 90 days on a thin-data property -- a narrow signal, not demonstrated demand. The topic doesn't involve anything first-hand about Dhamaka Blocks itself; it's a short factual comparison of two other apps' own store listings (both iOS, where Dhamaka Blocks is Android-only), so keep the post narrow, say plainly how the comparison was done (which listings, on which date), and expect minimal traffic.",
-      "summary": "One query asking the direct difference between Block Blast and a separate, newer \"Block Blast+\" app gets impressions with zero clicks, and no existing post on this site mentions a \"+\" variant anywhere."
+      "summary": "One query asking the direct difference between Block Blast and a separate, \"Block Blast+\" app gets impressions with zero clicks, and no existing post on this site mentions a \"+\" variant anywhere."
     },
     "overlap_check": {
       "result": "distinct",
