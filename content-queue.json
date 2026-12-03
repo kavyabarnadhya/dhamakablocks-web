@@ -699,14 +699,14 @@
         "woodoku-vs-block-blast"
       ],
       "checked_at": "2026-12-03",
-      "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose table lists further alternatives and generic knockoffs. That page's \"Dupes\" framing is about unnamed clone-style competitors in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
+      "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose comparison table has 3 rows (Block Blast!, 1010! and Dhamaka Blocks); \"dupe\" appears only in its title, h1 and meta description, not in its body. That framing refers to clone-style games in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
     }
   },
   {
     "slug": "edit-block-puzzle-games-india-2026-12-03",
     "type": "edit",
     "target": "block-puzzle-games-india",
-    "title": "Add an FAQ item naming the most popular puzzle game apps in India right now",
+    "title": "Add an FAQ item answering the 'most popular puzzle game apps in India' question honestly",
     "intent": "most popular puzzle game apps in india, best puzzle game apps 2026 in india",
     "angle": "The page already compares block puzzle games for India in its own h2/feature-table section (a comparison table, not a popularity ranking), and the page already ranks well (position 2.8-6.7) for these two specific phrasings, but gets zero clicks on them; an FAQ item answering the question directly in its own words may close the gap between a strong position and a flat CTR.",
     "internal_links": [],
@@ -716,7 +716,7 @@
     "changes": [
       {
         "element": "faq",
-        "proposed": "Add one FAQ item -- question 'What are the most popular puzzle game apps right now in India?' -- with the matching FAQPage JSON-LD entry. Answer in the first sentence by naming the block puzzle games already compared in the page's existing feature table, hedged as commonly played options (e.g. 'among block puzzle games, commonly played options include...') -- not as a measured popularity ranking, since the page has no ranking or install data. No new names, ratings, install numbers or ranking claims.",
+        "proposed": "Add one FAQ item -- question 'What are the most popular puzzle game apps right now in India?' -- with the matching FAQPage JSON-LD entry. Answer in the first sentence by saying plainly that this site does not measure app popularity, then name the block puzzle games the page's existing feature table compares as games to look at (for example 'This site doesn't track download or popularity rankings, but the block puzzle games compared on this page are ...'). No popularity, 'commonly played' or ranking claim for any game, including Dhamaka Blocks, and no new names, ratings or install numbers.",
         "reason": "Matches 'what are the most popular puzzle game apps right now in india?' (0/6, pos 6.7, 90-day Top queries) and 'best puzzle game apps 2026 in india' (0/4, pos 2.8) -- both ask the page's own core question almost verbatim, at strong positions, with zero clicks."
       }
     ],
