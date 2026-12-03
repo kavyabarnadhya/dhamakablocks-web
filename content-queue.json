@@ -625,7 +625,7 @@
     "slug": "block-blast-vs-block-blast-plus",
     "title": "Block Blast vs Block Blast+: What's Actually Different?",
     "intent": "difference between block blast and block blast +, block blast plus, is block blast + the same as block blast",
-    "angle": "A separate, newer app on the App Store shares the \"Block Blast\" name but is a different build under a different developer (its own listing describes a 9x9 grid versus Block Blast!'s 8x8, a much smaller file size, and a different data-collection claim). The one real query asking for the difference gets a real impression with zero clicks, and no existing post on this site mentions a \"+\" variant at all.",
+    "angle": "A separate, newer app on the App Store shares the \"Block Blast\" name but is a different build from a different, individual developer (its own listing describes a 9x9 grid versus Block Blast!'s 8x8, a much smaller file size, and a different data-collection claim). The one real query asking for the difference gets impressions with zero clicks, and no existing post on this site mentions a \"+\" variant at all. Scope note: both apps are iOS App Store listings, and Dhamaka Blocks is Android-only, so this post has nothing first-hand to add about Dhamaka Blocks -- it is a narrow factual comparison of two other apps, written honestly about how thin that is (see evidence.limits).",
     "internal_links": [
       "block-blast-alternatives",
       "1010-vs-block-blast",
@@ -652,13 +652,19 @@
           "kind": "competitor-research",
           "url": "https://apps.apple.com/us/app/-/id6760453492",
           "fetched_at": "2026-12-03",
-          "quote": "paraphrase of: the App Store listing for a separate app called \"Block Blast +\" (id6760453492) describes a 9x9 grid, a developer listed as Mitul Pokiya, an app size of about 15 MB, and a privacy section stating the developer does not collect any data from this app -- each different from the original Block Blast! listing (Hungry Studio, 8x8 grid, about 294.1 MB, In-App Purchases with subscription options)."
+          "quote": "paraphrase of: the App Store listing for a separate app called \"Block Blast+\" (id6760453492) describes a 9x9 grid, a different, individual developer (not a studio), an app size of about 15 MB, and a privacy section stating the developer does not collect any data from this app."
+        },
+        {
+          "kind": "competitor-research",
+          "url": "https://apps.apple.com/us/app/block-blast/id1617391485",
+          "fetched_at": "2026-12-03",
+          "quote": "paraphrase of: the App Store listing for the original \"Block Blast!\" (id1617391485) shows the developer as Hungry Studio, an 8x8 grid, an app size of about 294.1 MB, and In-App Purchases with subscription options -- each different from the \"Block Blast+\" listing above."
         }
       ],
       "demand_label": "impressions-only",
       "review_after_weeks": 8,
-      "limits": "A single query row with only 7 impressions over 90 days on a thin-data property -- a narrow signal, not demonstrated demand. The topic doesn't involve anything first-hand about Dhamaka Blocks itself; it's a short factual comparison of two other apps' own store listings, so keep the post narrow and expect minimal traffic.",
-      "summary": "One query asking the direct difference between Block Blast and a separate, newer \"Block Blast +\" app gets a real impression with zero clicks, and no existing post on this site mentions a \"+\" variant anywhere."
+      "limits": "A single query row with only 7 impressions over 90 days on a thin-data property -- a narrow signal, not demonstrated demand. The topic doesn't involve anything first-hand about Dhamaka Blocks itself; it's a short factual comparison of two other apps' own store listings (both iOS, where Dhamaka Blocks is Android-only), so keep the post narrow, say plainly how the comparison was done (which listings, on which date), and expect minimal traffic.",
+      "summary": "One query asking the direct difference between Block Blast and a separate, newer \"Block Blast+\" app gets impressions with zero clicks, and no existing post on this site mentions a \"+\" variant anywhere."
     },
     "overlap_check": {
       "result": "distinct",
@@ -693,56 +699,7 @@
         "woodoku-vs-block-blast"
       ],
       "checked_at": "2026-12-03",
-      "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives (lists further alternatives to Block Blast); none discuss a second app sharing the \"Block Blast\" name. Topic is distinct."
-    }
-  },
-  {
-    "slug": "edit-made-in-india-mobile-games-2026-12-03",
-    "type": "edit",
-    "target": "made-in-india-mobile-games",
-    "title": "Add an FAQ item answering 'top Indian mobile games' list-style queries",
-    "intent": "top indian mobile games, indian mobile games list, made in india games",
-    "angle": "The page already ranks made-in-India games in its own 'Popular Made-in-India Games You've Probably Played' section, but 'top indian mobile games' (real impressions, weak position) and the rising 'indian mobile games list' query (strong position, per the manual digest's note that this variant is rising) aren't answered as a direct FAQ question, so the snippet may not read as a close match to a 'list'-style search.",
-    "internal_links": [],
-    "status": "proposed",
-    "proposed_at": "2026-12-03",
-    "publish_after": "2026-12-07",
-    "changes": [
-      {
-        "element": "faq",
-        "proposed": "Add one FAQ item -- question 'What are the top Indian mobile games right now?' (or a close variant) -- with the matching FAQPage JSON-LD entry. Answer in the first sentence by pointing to the ranked list already in the 'Popular Made-in-India Games You've Probably Played' section, naming only games already listed there (no new names, ratings or install numbers).",
-        "reason": "Matches 'top indian mobile games' (0 clicks/13 impressions, pos 16.7, 90-day Top queries) and 'indian mobile games list' (0/6, pos 5.5) -- both ask for a 'list' framing the page doesn't yet answer as a direct FAQ question, even though the ranked content already exists in the h2 section."
-      }
-    ],
-    "evidence": {
-      "first_party": [
-        {
-          "kind": "gsc-digest",
-          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Pages section)",
-          "fetched_at": "2026-11-30",
-          "window": "last 28 days: 2026-10-31 to 2026-11-27",
-          "quote": "/blog/made-in-india-mobile-games | 1 | 0 | 94 | 1.1% | 9.3 (Page | Clicks | Prev | Impressions | CTR | Position)",
-          "rows": [
-            { "page": "/blog/made-in-india-mobile-games", "clicks": 1, "impressions": 94 }
-          ]
-        },
-        {
-          "kind": "gsc-digest",
-          "source": "dhamaka-seo-data/digest.md at commit be4a113 (Top queries section)",
-          "fetched_at": "2026-11-30",
-          "window": "last 90 days: 2026-08-30 to 2026-11-27",
-          "quote": "top indian mobile games | 0 | 13 | 0.0% | 16.7; indian mobile games list | 0 | 6 | 0.0% | 5.5; made in india games | 0 | 3 | 0.0% | 14.3 (Query | Clicks | Impressions | CTR | Position)",
-          "rows": [
-            { "query": "top indian mobile games", "clicks": 0, "impressions": 13 },
-            { "query": "indian mobile games list", "clicks": 0, "impressions": 6 },
-            { "query": "made in india games", "clicks": 0, "impressions": 3 }
-          ]
-        }
-      ],
-      "demand_label": "impressions-only",
-      "review_after_weeks": 8,
-      "limits": "These are low-volume rows (3-13 impressions over 90 days) on a thin-data property. 'top indian mobile games' sits at a weak position (16.7), so a single FAQ item may not move it much; 'indian mobile games list' is already well-positioned (5.5) and may be more responsive. The page's own 28-day total is small (1 click/94 impressions).",
-      "summary": "Three India list-intent queries get real impressions with zero clicks, and the page's existing ranked list isn't yet phrased as a direct FAQ answer to a 'list'-style question."
+      "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose table lists further alternatives and generic knockoffs. That page's \"Dupes\" framing is about unnamed clone-style competitors in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
     }
   },
   {
@@ -751,7 +708,7 @@
     "target": "block-puzzle-games-india",
     "title": "Add an FAQ item naming the most popular puzzle game apps in India right now",
     "intent": "most popular puzzle game apps in india, best puzzle game apps 2026 in india",
-    "angle": "The page already ranks block puzzle games for India in its own h2/table section, and already ranks well (position 2.8-6.7) for these two specific phrasings, but gets zero clicks on them; an FAQ item answering the question directly in its own words may close the gap between a strong position and a flat CTR.",
+    "angle": "The page already compares block puzzle games for India in its own h2/feature-table section (a comparison table, not a popularity ranking), and the page already ranks well (position 2.8-6.7) for these two specific phrasings, but gets zero clicks on them; an FAQ item answering the question directly in its own words may close the gap between a strong position and a flat CTR.",
     "internal_links": [],
     "status": "proposed",
     "proposed_at": "2026-12-03",
@@ -759,7 +716,7 @@
     "changes": [
       {
         "element": "faq",
-        "proposed": "Add one FAQ item -- question 'What are the most popular puzzle game apps right now in India?' -- with the matching FAQPage JSON-LD entry. Answer in the first sentence using only games/facts already in the page's existing ranked section -- no new names, ratings or install numbers.",
+        "proposed": "Add one FAQ item -- question 'What are the most popular puzzle game apps right now in India?' -- with the matching FAQPage JSON-LD entry. Answer in the first sentence by naming the block puzzle games already compared in the page's existing feature table, hedged as commonly played options (e.g. 'among block puzzle games, commonly played options include...') -- not as a measured popularity ranking, since the page has no ranking or install data. No new names, ratings, install numbers or ranking claims.",
         "reason": "Matches 'what are the most popular puzzle game apps right now in india?' (0/6, pos 6.7, 90-day Top queries) and 'best puzzle game apps 2026 in india' (0/4, pos 2.8) -- both ask the page's own core question almost verbatim, at strong positions, with zero clicks."
       }
     ],
