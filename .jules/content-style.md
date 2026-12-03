@@ -627,7 +627,7 @@ than leaving it to accumulate. Do not delete a page yourself.
 Run when there is no open `content/queue-refresh-*` PR (an open one is still
 going through the self-merge gate, see step 3 of "How the content loop works")
 and fewer than 4 approved new posts are still unwritten (count the entries
-with `"type": "post"` in the `--approved --github` output; approved edits do
+with `"type": "new"` in the `--approved --github` output (new posts have no `type` field in the queue, so the check reports them as "new"); approved edits do
 not hold research back, they have their own weekly limit). An entry counts as
 written once its PR is open or merged. Research produces proposals only:
 
