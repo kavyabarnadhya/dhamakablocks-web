@@ -272,7 +272,8 @@ function main(argv) {
   const registry = { sitemap: read('sitemap.xml'), llms: read('llms.txt'), blogIndex: read('blog/index.html'), redirects: read('_redirects') };
   for (const f of files) {
     const m = f.path.match(/^blog\/([a-z0-9-]+)\.html$/);
-    if (!m || f.status === 'D') continue;
+    // blog/index.html is the hub page every new post registers in, not a post: never lint it as one.
+    if (!m || m[1] === 'index' || f.status === 'D') continue;
     let baseMeta = null;
     if (f.status === 'M') {
       try {
