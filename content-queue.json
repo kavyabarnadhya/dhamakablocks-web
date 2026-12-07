@@ -4,7 +4,10 @@
     "title": "How to Get a High Score in Block Puzzle (When You're Stuck)",
     "intent": "block puzzle high score, stuck no space, combo strategy",
     "angle": "Highest-demand evergreen pain point; brand-agnostic entry that funnels to Dhamaka Blocks.",
-    "internal_links": ["how-to-increase-score-dhamaka-blocks", "dhamaka-blocks-tips-and-tricks"],
+    "internal_links": [
+      "how-to-increase-score-dhamaka-blocks",
+      "dhamaka-blocks-tips-and-tricks"
+    ],
     "status": "published",
     "publish_after": "2026-07-22"
   },
@@ -13,7 +16,10 @@
     "title": "Best Block Blast Alternatives (2026): Free, Offline, No Ads",
     "intent": "block blast alternative, games like block blast",
     "angle": "Ride the biggest listicle cluster; lead with Dhamaka as the no-ads, made-in-India pick. Do not reference MOD/cheat/solver tools.",
-    "internal_links": ["block-puzzle-games-india", "dhamaka-blocks-tips-and-tricks"],
+    "internal_links": [
+      "block-puzzle-games-india",
+      "dhamaka-blocks-tips-and-tricks"
+    ],
     "status": "published",
     "publish_after": "2026-07-30"
   },
@@ -22,7 +28,10 @@
     "title": "Woodoku vs Block Blast: Which Is Better? (+ a Third Option)",
     "intent": "woodoku vs block blast which is better",
     "angle": "Exact-match comparison query; structured table; slots Dhamaka Blocks in as the third pick.",
-    "internal_links": ["block-puzzle-games-india", "how-to-play-dhamaka-blocks"],
+    "internal_links": [
+      "block-puzzle-games-india",
+      "how-to-play-dhamaka-blocks"
+    ],
     "status": "published",
     "publish_after": "2026-08-03"
   },
@@ -31,7 +40,10 @@
     "title": "Best Offline Block Puzzle Games (No Wi-Fi, No Ads)",
     "intent": "offline block puzzle, no wifi games, no ads",
     "angle": "Owns the differentiator competitors are hated for.",
-    "internal_links": ["block-puzzle-games-india", "how-to-play-dhamaka-blocks"],
+    "internal_links": [
+      "block-puzzle-games-india",
+      "how-to-play-dhamaka-blocks"
+    ],
     "status": "published",
     "publish_after": "2026-08-06"
   },
@@ -40,7 +52,10 @@
     "title": "Common Block Puzzle Mistakes That Kill Your Score",
     "intent": "block puzzle mistakes, why do I keep losing",
     "angle": "Long-tail of the high-score post; mistakes-framed how-to; extractable list + FAQ.",
-    "internal_links": ["block-puzzle-high-score-when-stuck", "dhamaka-blocks-tips-and-tricks"],
+    "internal_links": [
+      "block-puzzle-high-score-when-stuck",
+      "dhamaka-blocks-tips-and-tricks"
+    ],
     "status": "published",
     "publish_after": "2026-08-10"
   },
@@ -49,7 +64,10 @@
     "title": "Is Dhamaka Blocks Free, Safe & Offline? (FAQ)",
     "intent": "is X free, is X safe, is X offline (app trust queries)",
     "angle": "Pure FAQPage-schema post; direct AEO citation bait for app-trust questions.",
-    "internal_links": ["how-to-play-dhamaka-blocks", "dhamaka-blocks-coins-boosters-update"],
+    "internal_links": [
+      "how-to-play-dhamaka-blocks",
+      "dhamaka-blocks-coins-boosters-update"
+    ],
     "status": "published",
     "publish_after": "2026-08-13"
   },
@@ -58,7 +76,10 @@
     "title": "How Combo Multipliers Work in Block Puzzle Games",
     "intent": "combo multiplier, how scoring works",
     "angle": "Extractable explainer; internal-links scoring, tips, and the high-score post.",
-    "internal_links": ["how-to-increase-score-dhamaka-blocks", "block-puzzle-high-score-when-stuck"],
+    "internal_links": [
+      "how-to-increase-score-dhamaka-blocks",
+      "block-puzzle-high-score-when-stuck"
+    ],
     "status": "published",
     "publish_after": "2026-08-17"
   },
@@ -67,7 +88,9 @@
     "title": "Best Made-in-India Mobile Games (Puzzle Picks)",
     "intent": "made in india games, indian puzzle games",
     "angle": "Underserved block-puzzle India niche; cultural moat. Diwali-specific post is scheduled separately, outside this pilot.",
-    "internal_links": ["block-puzzle-games-india"],
+    "internal_links": [
+      "block-puzzle-games-india"
+    ],
     "status": "published",
     "publish_after": "2026-08-20"
   },
@@ -76,7 +99,10 @@
     "title": "Is Block Puzzle Good for Your Brain? What the Research Says",
     "intent": "block puzzle brain benefits, is block puzzle good for your brain, puzzle games cognitive health",
     "angle": "App-trust-adjacent PAA query about cognitive benefits; recurring search intent around puzzle games and brain health. Hedge all research claims generically (no fabricated stats), and use Dhamaka's no-timer/no-lives calm design as the differentiator for stress-free brain engagement.",
-    "internal_links": ["block-puzzle-common-mistakes", "block-puzzle-high-score-when-stuck"],
+    "internal_links": [
+      "block-puzzle-common-mistakes",
+      "block-puzzle-high-score-when-stuck"
+    ],
     "status": "published",
     "publish_after": "2026-08-28"
   },
@@ -85,7 +111,10 @@
     "title": "How the Daily Reward Streak Works in Dhamaka Blocks",
     "intent": "dhamaka blocks daily reward, block puzzle login streak, daily reward coins guide",
     "angle": "Deep-dive on a confirmed-but-underexplored mechanic (the 7-day escalating Daily Reward and lifetime milestone chests); no existing post is dedicated to this despite it being a documented feature.",
-    "internal_links": ["dhamaka-blocks-coins-boosters-update", "how-to-play-dhamaka-blocks"],
+    "internal_links": [
+      "dhamaka-blocks-coins-boosters-update",
+      "how-to-play-dhamaka-blocks"
+    ],
     "status": "published",
     "publish_after": "2026-08-31"
   },
@@ -94,7 +123,10 @@
     "title": "Block Puzzle Games for Stress Relief: Why No Timer, No Lives Wins",
     "intent": "relaxing block puzzle games, stress relief puzzle games, no timer no pressure games",
     "angle": "Recurring search intent around puzzle games for relaxation; owns the calm/no-artificial-urgency positioning already established in this blog's tone, distinct from the offline-focused post (connectivity vs. relaxation framing).",
-    "internal_links": ["best-offline-block-puzzle-games", "block-puzzle-high-score-when-stuck"],
+    "internal_links": [
+      "best-offline-block-puzzle-games",
+      "block-puzzle-high-score-when-stuck"
+    ],
     "status": "published",
     "publish_after": "2026-09-03"
   },
@@ -103,7 +135,10 @@
     "title": "1010 vs Block Blast: Which Block Puzzle Should You Play?",
     "intent": "1010 vs block blast, which block puzzle game is better, 10x10 grid vs 8x8 grid",
     "angle": "Exact-match comparison query between the genre's two most-searched names (recurring PAA-style query); structured table on grid size and pacing, with Dhamaka Blocks slotted in as the festive-themed third pick, same pattern as the Woodoku vs Block Blast post.",
-    "internal_links": ["woodoku-vs-block-blast", "block-blast-alternatives"],
+    "internal_links": [
+      "woodoku-vs-block-blast",
+      "block-blast-alternatives"
+    ],
     "status": "published",
     "publish_after": "2026-09-14"
   },
@@ -112,7 +147,10 @@
     "title": "Blockudoku vs Block Blast: Which Block Puzzle Wins?",
     "intent": "blockudoku vs block blast, sudoku-style block puzzle comparison",
     "angle": "Recurring comparison query between the genre's sudoku-style entry and its most popular simple-grid game; structured table on grid layout and difficulty, positions Dhamaka Blocks as the calmer row/column-only alternative for players who find the 3x3-box requirement too strict.",
-    "internal_links": ["woodoku-vs-block-blast", "combo-multipliers-block-puzzle"],
+    "internal_links": [
+      "woodoku-vs-block-blast",
+      "combo-multipliers-block-puzzle"
+    ],
     "status": "published",
     "publish_after": "2026-09-18"
   },
@@ -121,7 +159,10 @@
     "title": "Tetris vs Block Puzzle Games: What's the Real Difference?",
     "intent": "tetris vs block puzzle games, is block puzzle like tetris, falling blocks vs grid puzzle",
     "angle": "Genre-comparison PAA query distinguishing timed falling-block gameplay from untimed grid placement; owns the no-timer positioning already established in this blog's tone, with Dhamaka Blocks as the calm grid-puzzle pick for players who find Tetris too fast-paced.",
-    "internal_links": ["block-puzzle-stress-relief-no-timer", "block-puzzle-high-score-when-stuck"],
+    "internal_links": [
+      "block-puzzle-stress-relief-no-timer",
+      "block-puzzle-high-score-when-stuck"
+    ],
     "status": "published",
     "publish_after": "2026-09-22"
   },
@@ -130,7 +171,10 @@
     "title": "Block Puzzle Games With No Ads (No Interruptions, Ever)",
     "intent": "block puzzle no ads, games like block blast with no ads, block puzzle without ads",
     "angle": "2026-09-14 GSC query audit found \"games like block blast with no ads\" converting at 20% CTR on a small sample — a real signal the site under-serves. This post makes \"no ads\" the primary hook and headline claim (not a secondary reassurance folded into a broader alternatives/offline post, as in block-blast-alternatives and best-offline-block-puzzle-games), targeting readers whose main frustration is forced ad interruptions specifically, distinct from the offline-connectivity and general-alternatives angles already covered.",
-    "internal_links": ["block-blast-alternatives", "best-offline-block-puzzle-games"],
+    "internal_links": [
+      "block-blast-alternatives",
+      "best-offline-block-puzzle-games"
+    ],
     "status": "published",
     "publish_after": "2026-09-26"
   },
@@ -139,7 +183,10 @@
     "title": "Block Puzzle Games Before Bed: Do They Actually Help You Sleep?",
     "intent": "block puzzle before bed, puzzle games help you sleep, wind down games at night",
     "angle": "Evening wind-down query distinct from the general stress-relief post (daytime calm framing) — focuses specifically on a bedtime screen routine. Hedge all sleep-science claims generically (\"many sleep experts suggest...\") with no fabricated studies or stats; recommend winding screens down well before lights-out rather than claiming the game itself induces sleep. Dhamaka's no-timer/no-lives design fits a low-stimulation pre-sleep routine.",
-    "internal_links": ["block-puzzle-stress-relief-no-timer", "is-block-puzzle-good-for-your-brain"],
+    "internal_links": [
+      "block-puzzle-stress-relief-no-timer",
+      "is-block-puzzle-good-for-your-brain"
+    ],
     "status": "published",
     "publish_after": "2026-10-06"
   },
@@ -148,7 +195,10 @@
     "title": "Can Block Puzzle Games Improve Focus and Concentration?",
     "intent": "puzzle games for focus, block puzzle concentration, mindful gaming short breaks",
     "angle": "Recurring PAA-style query about puzzle games and sustained attention/flow state, distinct from the broader brain-health research post — this angle is about day-to-day focus during short breaks (commute, lunch) rather than long-term cognitive research. Hedge generically, no fabricated stats; ties to Dhamaka's no-timer design letting a session run until naturally done instead of being cut off.",
-    "internal_links": ["is-block-puzzle-good-for-your-brain", "block-puzzle-stress-relief-no-timer"],
+    "internal_links": [
+      "is-block-puzzle-good-for-your-brain",
+      "block-puzzle-stress-relief-no-timer"
+    ],
     "status": "published",
     "publish_after": "2026-10-10"
   },
@@ -157,7 +207,10 @@
     "title": "Block Puzzle Games and Screen Time: Is Casual Gaming Guilt-Free?",
     "intent": "casual gaming screen time, is mobile gaming bad for you, digital wellbeing puzzle games",
     "angle": "Addresses screen-time guilt directly — a distinct lifestyle angle from sleep and focus, framed as quality-over-quantity and self-paced play rather than compulsion-driven mechanics. Hedge all wellbeing claims generically, no fabricated stats; distinguish Dhamaka's no-lives/no-pressure design (a session ends because the board is full, not because of manufactured urgency) from genres built around forced re-engagement.",
-    "internal_links": ["block-puzzle-stress-relief-no-timer", "best-offline-block-puzzle-games"],
+    "internal_links": [
+      "block-puzzle-stress-relief-no-timer",
+      "best-offline-block-puzzle-games"
+    ],
     "status": "published",
     "publish_after": "2026-10-14"
   },
@@ -166,7 +219,10 @@
     "title": "Block Puzzle Games With Cloud Save (Never Lose Your Progress)",
     "intent": "block puzzle cloud save, save progress switching phones, block puzzle account sync",
     "angle": "Recurring differentiator query in the genre — competitor store listings often don't surface cloud-save/account-sync details, and category review summaries mention losing progress on a device switch as a common complaint. Comparison/install-intent post surfacing cloud save, Play Games achievements, and leaderboards as a genre-wide gap; distinct from the already-published Daily Reward Streak guide, which covers a single confirmed mechanic rather than a cross-game comparison.",
-    "internal_links": ["dhamaka-blocks-cloud-save-leaderboards-update", "how-to-play-dhamaka-blocks"],
+    "internal_links": [
+      "dhamaka-blocks-cloud-save-leaderboards-update",
+      "how-to-play-dhamaka-blocks"
+    ],
     "status": "published",
     "publish_after": "2026-10-23"
   },
@@ -175,7 +231,10 @@
     "title": "Block Puzzle Games for Low Storage Phones (Small Size, No Lag)",
     "intent": "block puzzle small app size, lightweight puzzle game, best games for low storage phone",
     "angle": "Install-intent query distinct from the offline-connectivity and no-ads angles already covered — targets players on storage-constrained or older/budget phones looking for a lightweight block puzzle game, a differentiator not yet owned by any existing post. When this post is written, do not claim Dhamaka Blocks is small or lightweight: the Play listing does not publish a fixed size (it is device-dependent), so any app-size claim is unverified unless measured first.",
-    "internal_links": ["best-offline-block-puzzle-games", "block-puzzle-games-no-ads"],
+    "internal_links": [
+      "best-offline-block-puzzle-games",
+      "block-puzzle-games-no-ads"
+    ],
     "status": "published",
     "publish_after": "2026-10-27"
   },
@@ -184,7 +243,10 @@
     "title": "Safe Block Puzzle Games for Families: What Parents Should Check (Ads, Permissions, Data Use)",
     "intent": "block puzzle games for kids, family friendly puzzle games, safe puzzle games for children",
     "angle": "Parent-perspective app-trust query, distinct from the Dhamaka-specific is-it-safe FAQ post (which covers Dhamaka only) and the general-audience alternatives listicle. Frame it as a practical checklist for parents - how ads appear, permissions requested, data use, chat/social features, offline play - and position Dhamaka honestly against that checklist: calm no-timer design, no chat, offline play, transparent permissions. Do NOT claim Dhamaka is ad-free: the Play listing says \"Contains ads\" and this blog's own no-ads post states banners, interstitials and rewarded ads are present - describe the ad experience accurately (what shows, when, whether it can be skipped) instead. Do not pitch Dhamaka as a kids' pick in Play Families-policy terms; the trust angle is what parents should check, with Dhamaka evaluated honestly.",
-    "internal_links": ["is-dhamaka-blocks-free-safe-offline", "block-blast-alternatives"],
+    "internal_links": [
+      "is-dhamaka-blocks-free-safe-offline",
+      "block-blast-alternatives"
+    ],
     "status": "published",
     "publish_after": "2026-10-31"
   },
@@ -193,7 +255,11 @@
     "title": "Indian-Themed Block Puzzle Games on Android: Colors, Sound and Design (2026)",
     "intent": "indian block game, indian themed block puzzle game, block puzzle game with indian design",
     "angle": "Checklist-style guide to the cultural-theming layer of a block puzzle game: palette, pattern art, sound, share card, and whether themes are only cosmetic. Distinct from block-puzzle-games-india (where to find an Indian-made pick) and made-in-india-mobile-games (developer origin); both mention Dhamaka's festive look only in passing and neither covers theming as the subject. Use Dhamaka Blocks as the worked example, limited to the confirmed facts in content-style.md (saffron, gold and peacock green; rangoli-inspired visuals; Indian percussion sound effects; WhatsApp-formatted score card; unlockable Aurora and Monsoon themes). Evidence is thin: the 2026-11-09 digest shows 'indian block game' at 0 clicks / 4 impressions (pos 5.0); the digest does not say which page serves it, so expect a low-volume page and reassess against the 2026-11-16 digest before writing. Evergreen, not a Diwali or festival post (the festival page already exists). Hedge any statement about other games' themes or sound unless verified at write time; do not claim Dhamaka is ad-free.",
-    "internal_links": ["block-puzzle-games-india", "made-in-india-mobile-games", "how-to-play-dhamaka-blocks"],
+    "internal_links": [
+      "block-puzzle-games-india",
+      "made-in-india-mobile-games",
+      "how-to-play-dhamaka-blocks"
+    ],
     "status": "retired",
     "publish_after": "2026-11-16",
     "retired_at": "2026-11-12",
@@ -204,11 +270,30 @@
       "checked_at": "15:31-15:35 IST",
       "property": "sc-domain:dhamakablocks.com",
       "filter": "query contains 'indi' (India-angle)",
-      "window_3_months": {"about": "2026-08-12 to 2026-11-10", "queries": 5, "clicks": 0, "impressions": 16},
-      "window_28_days": {"about": "2026-10-15 to 2026-11-10", "queries": 3, "clicks": 0, "impressions": 8},
-      "query_row": {"query": "indian block game", "clicks": 0, "impressions": 3, "position": 4.7},
+      "window_3_months": {
+        "about": "2026-08-12 to 2026-11-10",
+        "queries": 5,
+        "clicks": 0,
+        "impressions": 16
+      },
+      "window_28_days": {
+        "about": "2026-10-15 to 2026-11-10",
+        "queries": 3,
+        "clicks": 0,
+        "impressions": 8
+      },
+      "query_row": {
+        "query": "indian block game",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 4.7
+      },
       "page_attribution": "15 of 16 India-angle impressions on the existing /blog/block-puzzle-games-india page, 1 on the homepage",
-      "country_india_28_days": {"clicks": 7, "impressions": 395, "note": "visible queries had 0 clicks; brand and comparison queries dominate"},
+      "country_india_28_days": {
+        "clicks": 7,
+        "impressions": 395,
+        "note": "visible queries had 0 clicks; brand and comparison queries dominate"
+      },
       "observed_intent": "No theme, design, colour or sound intent observed",
       "ga4_used": false,
       "urls": [
@@ -230,7 +315,16 @@
     "publish_after": "2026-11-25",
     "published_at": "2026-11-25",
     "merge_commit": "fc20615dcbee15523dee8d31df0b2a1d3c3c37ad",
-    "baseline": {"window_start": "2026-10-25", "window_end": "2026-11-21", "page_28d_clicks": 59, "page_28d_impressions": 2431, "site_28d_clicks": 89, "digest_date": "2026-11-23", "provisional": true, "note": "Measured during the November 2026 core update (2026-11-10 to 2026-11-24), so this edit is monitor-only (never auto-reverted) per content-style.md 'Google ranking updates'. Report it against this baseline; the owner decides."}
+    "baseline": {
+      "window_start": "2026-10-25",
+      "window_end": "2026-11-21",
+      "page_28d_clicks": 59,
+      "page_28d_impressions": 2431,
+      "site_28d_clicks": 89,
+      "digest_date": "2026-11-23",
+      "provisional": true,
+      "note": "Measured during the November 2026 core update (2026-11-10 to 2026-11-24), so this edit is monitor-only (never auto-reverted) per content-style.md 'Google ranking updates'. Report it against this baseline; the owner decides."
+    }
   },
   {
     "slug": "edit-blockudoku-vs-block-blast-2026-11-30",
@@ -311,7 +405,10 @@
     "title": "Add a short tips section to capture 'woodoku blast tips' search intent",
     "intent": "woodoku blast tips, woodoku vs block blast",
     "angle": "The query \"woodoku blast tips\" lands on this comparison page with real impressions but at a weak position (16.5) and zero clicks -- the page currently has no tips-style content, only a feature comparison. A short, generic tips section gives it content that actually matches tips-style search intent.",
-    "internal_links": ["dhamaka-blocks-tips-and-tricks", "block-puzzle-common-mistakes"],
+    "internal_links": [
+      "dhamaka-blocks-tips-and-tricks",
+      "block-puzzle-common-mistakes"
+    ],
     "status": "published",
     "published_at": "2026-11-30",
     "proposed_at": "2026-11-26",
@@ -517,7 +614,11 @@
     "title": "Expand the comparison table, add an answer-box ItemList and 2 FAQ items (edit 2 of 2)",
     "intent": "games like block blast, games similar to block blast, block blast similar games, games like block blast for android",
     "angle": "Continues the owner-approved 25 Nov audit (PR #156 was edit 1 of 2: factual fix + retitle; this is the follow-up 'items 3-6' it named, due from 2026-12-02). The top page keeps growing (28-day clicks 52, up from 36 the previous 28 days per the automated digest) while its own 'similar games' and 'for android' query variants still get zero clicks on real impressions, suggesting the current 3-row table and 4-item FAQ under-serve those close variants of the page's main intent.",
-    "internal_links": ["blockudoku-vs-block-blast", "woodoku-vs-block-blast", "1010-vs-block-blast"],
+    "internal_links": [
+      "blockudoku-vs-block-blast",
+      "woodoku-vs-block-blast",
+      "1010-vs-block-blast"
+    ],
     "status": "proposed",
     "proposed_at": "2026-11-30",
     "publish_after": "2026-12-03",
@@ -552,7 +653,11 @@
           "window": "last 28 days: 2026-10-31 to 2026-11-27",
           "quote": "/blog/block-blast-alternatives | 52 | 36 | 2314 | 2.2% | 7.8 (Page | Clicks | Prev | Impressions | CTR | Position)",
           "rows": [
-            { "page": "/blog/block-blast-alternatives", "clicks": 52, "impressions": 2314 }
+            {
+              "page": "/blog/block-blast-alternatives",
+              "clicks": 52,
+              "impressions": 2314
+            }
           ]
         },
         {
@@ -562,10 +667,26 @@
           "window": "last 90 days: 2026-08-30 to 2026-11-27",
           "quote": "page_query_d90 rows landing on /blog/block-blast-alternatives: \"games like block blast\" 6 clicks/351 impressions pos 9.81; \"games similar to block blast\" 1/58 pos 12.17; \"block blast similar games\" 0/8 pos 9.25; \"games like block blast for android\" 0/14 pos 5.79",
           "rows": [
-            { "query": "games like block blast", "clicks": 6, "impressions": 351 },
-            { "query": "games similar to block blast", "clicks": 1, "impressions": 58 },
-            { "query": "block blast similar games", "clicks": 0, "impressions": 8 },
-            { "query": "games like block blast for android", "clicks": 0, "impressions": 14 }
+            {
+              "query": "games like block blast",
+              "clicks": 6,
+              "impressions": 351
+            },
+            {
+              "query": "games similar to block blast",
+              "clicks": 1,
+              "impressions": 58
+            },
+            {
+              "query": "block blast similar games",
+              "clicks": 0,
+              "impressions": 8
+            },
+            {
+              "query": "games like block blast for android",
+              "clicks": 0,
+              "impressions": 14
+            }
           ]
         }
       ],
@@ -601,7 +722,11 @@
           "window": "last 28 days: 2026-10-31 to 2026-11-27",
           "quote": "/blog/block-puzzle-games-before-bed | 2 | 0 | 196 | 1.0% | 5.5 (Page | Clicks | Prev | Impressions | CTR | Position)",
           "rows": [
-            { "page": "/blog/block-puzzle-games-before-bed", "clicks": 2, "impressions": 196 }
+            {
+              "page": "/blog/block-puzzle-games-before-bed",
+              "clicks": 2,
+              "impressions": 196
+            }
           ]
         },
         {
@@ -611,7 +736,11 @@
           "window": "last 90 days: 2026-08-30 to 2026-11-27",
           "quote": "does block blast help you sleep | 0 | 10 | 0.0% | 5.7 (Query | Clicks | Impressions | CTR | Position)",
           "rows": [
-            { "query": "does block blast help you sleep", "clicks": 0, "impressions": 10 }
+            {
+              "query": "does block blast help you sleep",
+              "clicks": 0,
+              "impressions": 10
+            }
           ]
         }
       ],
@@ -631,7 +760,7 @@
       "1010-vs-block-blast",
       "blockudoku-vs-block-blast"
     ],
-    "status": "proposed",
+    "status": "published",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
@@ -643,7 +772,11 @@
           "window": "last 90 days: 2026-08-30 to 2026-11-27",
           "quote": "difference between block blast and block blast + | 0 | 7 | 0.0% | 9.4 (Query | Clicks | Impressions | CTR | Position)",
           "rows": [
-            { "query": "difference between block blast and block blast +", "clicks": 0, "impressions": 7 }
+            {
+              "query": "difference between block blast and block blast +",
+              "clicks": 0,
+              "impressions": 7
+            }
           ]
         }
       ],
@@ -700,7 +833,8 @@
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose comparison table has 3 rows (Block Blast!, 1010! and Dhamaka Blocks); \"dupe\" appears only in its title, h1 and meta description, not in its body. That framing refers to clone-style games in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
-    }
+    },
+    "published_at": "2026-12-07"
   },
   {
     "slug": "edit-block-puzzle-games-india-2026-12-03",
@@ -729,7 +863,11 @@
           "window": "last 28 days: 2026-10-31 to 2026-11-27",
           "quote": "/blog/block-puzzle-games-india | 2 | 2 | 156 | 1.3% | 7.7 (Page | Clicks | Prev | Impressions | CTR | Position)",
           "rows": [
-            { "page": "/blog/block-puzzle-games-india", "clicks": 2, "impressions": 156 }
+            {
+              "page": "/blog/block-puzzle-games-india",
+              "clicks": 2,
+              "impressions": 156
+            }
           ]
         },
         {
@@ -739,8 +877,16 @@
           "window": "last 90 days: 2026-08-30 to 2026-11-27",
           "quote": "what are the most popular puzzle game apps right now in india? | 0 | 6 | 0.0% | 6.7; best puzzle game apps 2026 in india | 0 | 4 | 0.0% | 2.8 (Query | Clicks | Impressions | CTR | Position)",
           "rows": [
-            { "query": "what are the most popular puzzle game apps right now in india?", "clicks": 0, "impressions": 6 },
-            { "query": "best puzzle game apps 2026 in india", "clicks": 0, "impressions": 4 }
+            {
+              "query": "what are the most popular puzzle game apps right now in india?",
+              "clicks": 0,
+              "impressions": 6
+            },
+            {
+              "query": "best puzzle game apps 2026 in india",
+              "clicks": 0,
+              "impressions": 4
+            }
           ]
         }
       ],
@@ -815,6 +961,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",
@@ -909,6 +1056,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",
