@@ -238,3 +238,14 @@ test('CLI: a cap that is not a whole number blocks that kind instead of lifting 
   editBranch(r, 'content/edit-alpha-post', 'blog/alpha-post.html', (s) => s.replace('Beta</a>', 'Beta guide</a>'));
   assert.match(run(r.root, 'content/edit-alpha-post').stderr, /edit cap in \.jules\/automerge\.json is not a whole number/);
 });
+
+test('CLI: a new-post PR that registers itself in blog/index.html does not lint the hub page as a post', () => {
+  const r = repo(ON);
+  r.g('checkout', '-q', '-b', 'content/post-gamma-post');
+  fs.writeFileSync(path.join(r.root, 'blog', 'gamma-post.html'), page('gamma-post'));
+  fs.writeFileSync(path.join(r.root, 'blog', 'index.html'), '<html><a href="/blog/gamma-post">Gamma</a></html>');
+  r.g('add', '-A'); r.g('commit', '-q', '-m', 'new post');
+  const res = run(r.root, 'content/post-gamma-post');
+  assert.doesNotMatch(res.stderr, /blog\/index\.html:/);
+  assert.match(res.stderr + res.stdout, /gamma-post/, 'the new post itself is still linted');
+});
