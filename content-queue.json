@@ -830,7 +830,8 @@
         "is-dhamaka-blocks-free-safe-offline",
         "made-in-india-mobile-games",
         "tetris-vs-block-puzzle-games",
-        "woodoku-vs-block-blast"
+        "woodoku-vs-block-blast",
+        "can-you-rotate-pieces-block-puzzle"
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose comparison table has 3 rows (Block Blast!, 1010! and Dhamaka Blocks); \"dupe\" appears only in its title, h1 and meta description, not in its body. That framing refers to clone-style games in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
@@ -986,7 +987,8 @@
         "is-dhamaka-blocks-free-safe-offline",
         "made-in-india-mobile-games",
         "tetris-vs-block-puzzle-games",
-        "woodoku-vs-block-blast"
+        "woodoku-vs-block-blast",
+        "can-you-rotate-pieces-block-puzzle"
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all existing posts for 'real money', 'real cash', 'win cash', 'withdraw', 'cash prize' and 'in-app purchase': zero matches. block-puzzle-games-no-ads has one FAQ answer starting 'No. Coins come from your score' (about how coins are earned, not money or prizes). is-dhamaka-blocks-free-safe-offline covers whether Dhamaka Blocks is free and safe, not money-paying apps; best-block-puzzle-games-for-kids-family covers family safety checks, not cash prizes. Distinct; the new post links to both."
@@ -1003,7 +1005,8 @@
       "dhamaka-blocks-tips-and-tricks",
       "how-to-play-dhamaka-blocks"
     ],
-    "status": "proposed",
+    "status": "published",
+    "published_at": "2026-12-07",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
