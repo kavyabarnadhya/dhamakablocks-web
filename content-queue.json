@@ -760,7 +760,7 @@
       "1010-vs-block-blast",
       "blockudoku-vs-block-blast"
     ],
-    "status": "proposed",
+    "status": "published",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
@@ -834,7 +834,8 @@
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose comparison table has 3 rows (Block Blast!, 1010! and Dhamaka Blocks); \"dupe\" appears only in its title, h1 and meta description, not in its body. That framing refers to clone-style games in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
-    }
+    },
+    "published_at": "2026-12-07"
   },
   {
     "slug": "edit-block-puzzle-games-india-2026-12-03",
@@ -961,6 +962,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",
@@ -1056,6 +1058,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",

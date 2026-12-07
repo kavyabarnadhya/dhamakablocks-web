@@ -40,7 +40,8 @@
 - [Block Puzzle Games With Cloud Save (Never Lose Your Progress)](https://dhamakablocks.com/blog/block-puzzle-games-cloud-save-no-lost-progress): what to check before trusting a block puzzle game's save system, and how Dhamaka Blocks syncs score, coins, streak and themes via Google Play Games
 - [Block Puzzle Games for Low Storage Phones (Small Size, No Lag)](https://dhamakablocks.com/blog/block-puzzle-games-low-storage-small-size): what actually determines install size, a checklist for installing on a nearly-full phone, and how Dhamaka Blocks fits a budget or older device
 - [Safe Block Puzzle Games for Families: What Parents Should Check (Ads, Permissions, Data Use)](https://dhamakablocks.com/blog/best-block-puzzle-games-for-kids-family): ad formats, permissions, chat features and data use to check before installing, and an honest look at how Dhamaka Blocks compares (not ad-free, not a Families-program pick)
-- [Can You Win Real Money Playing Block Puzzle Games? What to Check First](https://dhamakablocks.com/blog/can-you-win-real-money-block-puzzle-games): why ordinary free block puzzle games (Dhamaka Blocks included) pay nothing, what to check before trusting a separate "real money" app, and how Dhamaka Blocks' coins work
+- [Block Blast vs Block Blast+: What's Actually Different?](https://dhamakablocks.com/blog/block-blast-vs-block-blast-plus): a side-by-side read of each app's own App Store listing (developer, grid size, app size, monetization/data note) — Dhamaka Blocks is a separate Android game, not either of these two iOS apps
+- [Can You Win Real Money Playing Block Puzzle Games? What to Check First](https://dhamakablocks.com/blog/can-you-win-real-money-block-puzzle-games): why free block puzzle games typically pay nothing (Dhamaka Blocks pays nothing at all), what to check before trusting a separate "real money" app, and how Dhamaka Blocks' coins work
 
 ## Blog
 - https://dhamakablocks.com/blog/
