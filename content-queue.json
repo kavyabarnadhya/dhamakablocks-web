@@ -760,7 +760,7 @@
       "1010-vs-block-blast",
       "blockudoku-vs-block-blast"
     ],
-    "status": "proposed",
+    "status": "published",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
@@ -817,7 +817,7 @@
         "block-puzzle-screen-time-digital-wellbeing",
         "block-puzzle-stress-relief-no-timer",
         "blockudoku-vs-block-blast",
-        "can-you-rotate-pieces-block-puzzle",
+        "can-you-win-real-money-block-puzzle-games",
         "combo-multipliers-block-puzzle",
         "dhamaka-blocks-cloud-save-leaderboards-update",
         "dhamaka-blocks-coins-boosters-update",
@@ -830,11 +830,13 @@
         "is-dhamaka-blocks-free-safe-offline",
         "made-in-india-mobile-games",
         "tetris-vs-block-puzzle-games",
-        "woodoku-vs-block-blast"
+        "woodoku-vs-block-blast",
+        "can-you-rotate-pieces-block-puzzle"
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all 28 existing posts for \"Block Blast+\", \"Block Blast Plus\" and \"BlockBlast\": zero matches anywhere. The closest existing posts are the comparison cluster (1010-vs-block-blast, blockudoku-vs-block-blast, woodoku-vs-block-blast, tetris-vs-block-puzzle-games -- each compares one named competitor to Block Blast/Dhamaka Blocks) and block-blast-alternatives, whose own title/h1/meta is \"Games Like Block Blast (2026): Free Alternatives & Dupes Compared\" and whose comparison table has 3 rows (Block Blast!, 1010! and Dhamaka Blocks); \"dupe\" appears only in its title, h1 and meta description, not in its body. That framing refers to clone-style games in general, not about any specific app sharing the \"Block Blast\" name; the manual digest also notes generic \"knock off\"/\"dupe\" queries are already covered there, no action needed. This entry is about one specific, named app (\"Block Blast+\", a distinct App Store listing), which neither post discusses. Topic is distinct."
-    }
+    },
+    "published_at": "2026-12-07"
   },
   {
     "slug": "edit-block-puzzle-games-india-2026-12-03",
@@ -906,7 +908,7 @@
       "block-puzzle-games-no-ads",
       "best-block-puzzle-games-for-kids-family"
     ],
-    "status": "proposed",
+    "status": "published",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
@@ -961,6 +963,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",
@@ -972,7 +975,6 @@
         "block-puzzle-screen-time-digital-wellbeing",
         "block-puzzle-stress-relief-no-timer",
         "blockudoku-vs-block-blast",
-        "can-you-rotate-pieces-block-puzzle",
         "combo-multipliers-block-puzzle",
         "dhamaka-blocks-cloud-save-leaderboards-update",
         "dhamaka-blocks-coins-boosters-update",
@@ -985,11 +987,13 @@
         "is-dhamaka-blocks-free-safe-offline",
         "made-in-india-mobile-games",
         "tetris-vs-block-puzzle-games",
-        "woodoku-vs-block-blast"
+        "woodoku-vs-block-blast",
+        "can-you-rotate-pieces-block-puzzle"
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all existing posts for 'real money', 'real cash', 'win cash', 'withdraw', 'cash prize' and 'in-app purchase': zero matches. block-puzzle-games-no-ads has one FAQ answer starting 'No. Coins come from your score' (about how coins are earned, not money or prizes). is-dhamaka-blocks-free-safe-offline covers whether Dhamaka Blocks is free and safe, not money-paying apps; best-block-puzzle-games-for-kids-family covers family safety checks, not cash prizes. Distinct; the new post links to both."
-    }
+    },
+    "published_at": "2026-12-07"
   },
   {
     "slug": "can-you-rotate-pieces-block-puzzle",
@@ -1002,6 +1006,7 @@
       "how-to-play-dhamaka-blocks"
     ],
     "status": "published",
+    "published_at": "2026-12-07",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
@@ -1056,6 +1061,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",
@@ -1067,6 +1073,7 @@
         "block-puzzle-screen-time-digital-wellbeing",
         "block-puzzle-stress-relief-no-timer",
         "blockudoku-vs-block-blast",
+        "can-you-win-real-money-block-puzzle-games",
         "combo-multipliers-block-puzzle",
         "dhamaka-blocks-cloud-save-leaderboards-update",
         "dhamaka-blocks-coins-boosters-update",
@@ -1083,7 +1090,6 @@
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all existing posts for 'rotat'. tetris-vs-block-puzzle-games mentions rotation only for Tetris: its paragraph starting 'The core difference is how pieces enter the board' and its FAQ answer starting 'No, they're related but not the same' and the paragraph starting 'What Dhamaka Blocks adds on top of the basic placement loop' ('If you're used to tracking a falling piece's rotation in Tetris') say Tetris pieces are rotated, without saying whether block puzzle pieces can be. block-blast-alternatives uses 'rotation' only in the sense of 'adding a second block puzzle to your rotation'. The question is not answered anywhere; the new post links to the Tetris comparison."
-    },
-    "published_at": "2026-12-07"
+    }
   }
 ]
