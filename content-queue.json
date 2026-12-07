@@ -817,6 +817,7 @@
         "block-puzzle-screen-time-digital-wellbeing",
         "block-puzzle-stress-relief-no-timer",
         "blockudoku-vs-block-blast",
+        "can-you-win-real-money-block-puzzle-games",
         "combo-multipliers-block-puzzle",
         "dhamaka-blocks-cloud-save-leaderboards-update",
         "dhamaka-blocks-coins-boosters-update",
@@ -906,7 +907,7 @@
       "block-puzzle-games-no-ads",
       "best-block-puzzle-games-for-kids-family"
     ],
-    "status": "proposed",
+    "status": "published",
     "proposed_at": "2026-12-03",
     "publish_after": "2026-12-07",
     "evidence": {
@@ -989,7 +990,8 @@
       ],
       "checked_at": "2026-12-03",
       "notes": "Grepped all existing posts for 'real money', 'real cash', 'win cash', 'withdraw', 'cash prize' and 'in-app purchase': zero matches. block-puzzle-games-no-ads has one FAQ answer starting 'No. Coins come from your score' (about how coins are earned, not money or prizes). is-dhamaka-blocks-free-safe-offline covers whether Dhamaka Blocks is free and safe, not money-paying apps; best-block-puzzle-games-for-kids-family covers family safety checks, not cash prizes. Distinct; the new post links to both."
-    }
+    },
+    "published_at": "2026-12-07"
   },
   {
     "slug": "can-you-rotate-pieces-block-puzzle",
@@ -1068,6 +1070,7 @@
         "block-puzzle-screen-time-digital-wellbeing",
         "block-puzzle-stress-relief-no-timer",
         "blockudoku-vs-block-blast",
+        "can-you-win-real-money-block-puzzle-games",
         "combo-multipliers-block-puzzle",
         "dhamaka-blocks-cloud-save-leaderboards-update",
         "dhamaka-blocks-coins-boosters-update",
