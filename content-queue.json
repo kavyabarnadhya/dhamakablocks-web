@@ -540,9 +540,20 @@
     "intent": "block game without ads, block game with no ads, best block game with no ads, block game no ads",
     "angle": "This page earned 0 clicks on 131 impressions in the last 28 days (and only 1 in the previous 28 days). Several close variants of its own core phrase already land on it with real impressions and zero clicks, suggesting the existing checklist content doesn't closely match how people phrase the search.",
     "internal_links": [],
-    "status": "proposed",
+    "status": "published",
+    "published_at": "2026-12-10",
     "proposed_at": "2026-11-26",
     "publish_after": "2026-11-30",
+    "baseline": {
+      "window_start": "2026-11-07",
+      "window_end": "2026-12-04",
+      "page_28d_clicks": 0,
+      "page_28d_impressions": 133,
+      "site_28d_clicks": 76,
+      "digest_date": "2026-12-07",
+      "provisional": true,
+      "note": "Window overlaps the November 2026 core update (2026-11-10 to 2026-11-24) plus its 3-day data-lag margin, so it is not a clean window per content-style.md 'Google ranking updates'. This edit is monitor-only; never auto-revert from this baseline."
+    },
     "changes": [
       {
         "element": "section",
