@@ -1091,5 +1091,107 @@
       "checked_at": "2026-12-03",
       "notes": "Grepped all existing posts for 'rotat'. tetris-vs-block-puzzle-games mentions rotation only for Tetris: its paragraph starting 'The core difference is how pieces enter the board' and its FAQ answer starting 'No, they're related but not the same' and the paragraph starting 'What Dhamaka Blocks adds on top of the basic placement loop' ('If you're used to tracking a falling piece's rotation in Tetris') say Tetris pieces are rotated, without saying whether block puzzle pieces can be. block-blast-alternatives uses 'rotation' only in the sense of 'adding a second block puzzle to your rotation'. The question is not answered anywhere; the new post links to the Tetris comparison."
     }
+  },
+  {
+    "slug": "is-block-blast-rated-17-or-13",
+    "title": "Is Block Blast Rated 17+ or 13+? What Its Listing Shows",
+    "intent": "is block blast rated 17+, why is block blast rated 17+, block blast age rating",
+    "angle": "Parents and players search this because a mature-sounding rating feels surprising for a simple block-matching game, and because the answer has genuinely moved: Block Blast!'s own App Store listing (checked 2026-12-07, re-checked 2026-12-10) currently shows 13+ with 'Infrequent' Simulated Gambling and Sexual Content or Nudity descriptors and a note that it contains advertising — not 17+. The same listing's own visible user reviews include at least one mentioning a 17+ rating, and one parental-control vendor's page carries a title that itself asserts a 17+ rating, which the post reports only as what those two sources show, never asserting today's rating is 17+ since the listing fetched today says 13+; ratings can change over time, and the post says so without guessing why this one did. A separate, more general Apple Community thread about why simple-looking games sometimes carry 17+ ratings (not about Block Blast specifically) is cited only for that general context, kept apart from the Block Blast-specific sources. Contrasts honestly with Dhamaka Blocks' own confirmed facts (no in-app purchases, coins that can't be bought or cashed out, shows ads) without stating a content rating for Dhamaka Blocks, since that isn't in 'Confirmed game facts' and would be invented; readers are told to check each app's own current store listing, since ratings can change.",
+    "internal_links": [
+      "best-block-puzzle-games-for-kids-family",
+      "is-dhamaka-blocks-free-safe-offline",
+      "block-puzzle-games-no-ads"
+    ],
+    "status": "proposed",
+    "proposed_at": "2026-12-10",
+    "publish_after": "2026-12-13",
+    "evidence": {
+      "first_party": [
+        {
+          "kind": "gsc-digest",
+          "source": "dhamaka-seo-data/digest.md at commit 0effa5e (Top queries section)",
+          "fetched_at": "2026-12-07",
+          "window": "last 90 days: 2026-09-06 to 2026-12-04",
+          "quote": "No query in the Top queries table (90 days) contains 'rated', '17', 'age rating' or 'safe for kids': 0 rows. The table lists only queries above a low impression floor (its lowest rows have 2 impressions), so this shows no measurable demand in the digest, not zero searches. Checked on 2026-12-10 (today): commit 0effa5e, generated 2026-12-07, is still the latest automated digest (3 days old, within the 10-day rule); no newer one exists yet.",
+          "rows": []
+        }
+      ],
+      "supplementary": [
+        {
+          "kind": "competitor-research",
+          "url": "https://apps.apple.com/us/app/id1617391485",
+          "fetched_at": "2026-12-07",
+          "quote": "paraphrase of: Block Blast!'s own App Store listing (developer Hungry Studio, seller of record ARETIS LIMITED) shows an age rating of 13+ at the top of the listing, with content descriptors '(Infrequent) Simulated Gambling' and '(Infrequent) Sexual Content or Nudity' further down, and separately notes the app contains advertising."
+        },
+        {
+          "kind": "competitor-research",
+          "url": "https://apps.apple.com/us/app/id1617391485",
+          "fetched_at": "2026-12-10",
+          "quote": "paraphrase of: re-fetched the same listing on 2026-12-10 (round-2 review follow-up): the age-rating badge still reads 13+, and the listing's own visible user reviews on this page include at least one review mentioning a 17+ rating."
+        },
+        {
+          "kind": "web-search",
+          "url": "https://discussions.apple.com/thread/256064483",
+          "fetched_at": "2026-12-07",
+          "quote": "paraphrase of: a public Apple Support Community discussion thread titled 'Why are some innocent games rated 17+ on the App Store?', about why simple-looking games in general can carry a mature rating, not about Block Blast specifically; a moderator reply notes that the developer sets the rating via Apple's content questionnaire, not Apple itself."
+        },
+        {
+          "kind": "web-search",
+          "signal": "result-title",
+          "url": "https://www.airdroid.com/parent-control/is-block-blast-safe-for-kids/",
+          "fetched_at": "2026-12-10",
+          "quote": "title: Is Block Blast Safe for Kids? Why Is It Rated 17+? (search: is block blast safe for kids rated 17)"
+        },
+        {
+          "kind": "web-search",
+          "signal": "autocomplete",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=block%20blast%20is%20it",
+          "fetched_at": "2026-12-07",
+          "quote": "autocomplete for 'block blast is it': block blast is it safe"
+        }
+      ],
+      "demand_label": "unproven",
+      "review_after_weeks": 8,
+      "limits": "No first-party search demand found for this question on this thin-data property. The qualifying signal is competitor-research, not autocomplete or a result-title set: Block Blast!'s own live App Store listing, fetched directly on 2026-12-07 and re-checked 2026-12-10, which states its own current age rating and descriptors, and whose own visible user reviews include at least one mention of 17+. A parental-control vendor's page carries a title that itself asserts the 17+ rating (recorded as a result-title item, since its body could not be fetched directly, and its search wording closely echoes the title, so it reads as corroboration, not independent evidence). A separate, general Apple Community discussion thread about why simple games sometimes carry 17+ ratings, and an autocomplete suggestion, add context but are not about Block Blast specifically. This post does not assert today's rating is 17+, since the listing fetched today says 13+ — ratings can change over time, and no sourced reason for this particular change was found, so none is given. This post makes no claim about Dhamaka Blocks' own content rating, which isn't in 'Confirmed game facts'.",
+      "summary": "Block Blast!'s own live App Store listing (fetched 2026-12-07, re-checked 2026-12-10) shows 13+, not the 17+ that at least one of its own visible user reviews and a parental-control vendor's page title still describe or assert; no existing post on this site covers age ratings or Block Blast's safety for kids."
+    },
+    "overlap_check": {
+      "result": "distinct",
+      "checked_against": [
+        "1010-vs-block-blast",
+        "best-block-puzzle-games-for-kids-family",
+        "best-offline-block-puzzle-games",
+        "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
+        "block-puzzle-common-mistakes",
+        "block-puzzle-games-before-bed",
+        "block-puzzle-games-cloud-save-no-lost-progress",
+        "block-puzzle-games-for-focus-concentration",
+        "block-puzzle-games-india",
+        "block-puzzle-games-low-storage-small-size",
+        "block-puzzle-games-no-ads",
+        "block-puzzle-high-score-when-stuck",
+        "block-puzzle-screen-time-digital-wellbeing",
+        "block-puzzle-stress-relief-no-timer",
+        "blockudoku-vs-block-blast",
+        "can-you-rotate-pieces-block-puzzle",
+        "can-you-win-real-money-block-puzzle-games",
+        "combo-multipliers-block-puzzle",
+        "dhamaka-blocks-cloud-save-leaderboards-update",
+        "dhamaka-blocks-coins-boosters-update",
+        "dhamaka-blocks-daily-reward-streak-guide",
+        "dhamaka-blocks-play-games-swap-update",
+        "dhamaka-blocks-tips-and-tricks",
+        "how-to-increase-score-dhamaka-blocks",
+        "how-to-play-dhamaka-blocks",
+        "is-block-puzzle-good-for-your-brain",
+        "is-dhamaka-blocks-free-safe-offline",
+        "made-in-india-mobile-games",
+        "tetris-vs-block-puzzle-games",
+        "woodoku-vs-block-blast"
+      ],
+      "checked_at": "2026-12-10",
+      "notes": "Grepped all 31 existing posts for '17+', 'age rating' and the word 'rated': zero matches anywhere, including the three posts published since this entry's original 2026-12-07 check (block-blast-vs-block-blast-plus, can-you-rotate-pieces-block-puzzle, can-you-win-real-money-block-puzzle-games — none mentions age ratings). best-block-puzzle-games-for-kids-family covers ad formats, permissions, chat features and data use to check across games in general (its paragraph starting 'Check whether the app includes any chat, friend messaging...') but never discusses age ratings or Block Blast's rating specifically. is-dhamaka-blocks-free-safe-offline and block-puzzle-games-no-ads cover Dhamaka Blocks' own cost, safety and ad model, not any age-rating question for any game. Topic is distinct; the new post links to all three."
+    }
   }
 ]
