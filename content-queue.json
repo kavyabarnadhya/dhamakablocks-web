@@ -1156,6 +1156,7 @@
         "best-block-puzzle-games-for-kids-family",
         "best-offline-block-puzzle-games",
         "block-blast-alternatives",
+        "block-blast-vs-block-blast-plus",
         "block-puzzle-common-mistakes",
         "block-puzzle-games-before-bed",
         "block-puzzle-games-cloud-save-no-lost-progress",
@@ -1167,6 +1168,8 @@
         "block-puzzle-screen-time-digital-wellbeing",
         "block-puzzle-stress-relief-no-timer",
         "blockudoku-vs-block-blast",
+        "can-you-rotate-pieces-block-puzzle",
+        "can-you-win-real-money-block-puzzle-games",
         "combo-multipliers-block-puzzle",
         "dhamaka-blocks-cloud-save-leaderboards-update",
         "dhamaka-blocks-coins-boosters-update",
@@ -1181,8 +1184,8 @@
         "tetris-vs-block-puzzle-games",
         "woodoku-vs-block-blast"
       ],
-      "checked_at": "2026-12-07",
-      "notes": "Grepped all 28 existing posts for '17+', 'age rating' and the word 'rated': zero matches anywhere. best-block-puzzle-games-for-kids-family covers ad formats, permissions, chat features and data use to check across games in general (its paragraph starting 'Check whether the app includes any chat, friend messaging...') but never discusses age ratings or Block Blast's rating specifically. is-dhamaka-blocks-free-safe-offline and block-puzzle-games-no-ads cover Dhamaka Blocks' own cost, safety and ad model, not any age-rating question for any game. Topic is distinct; the new post links to all three."
+      "checked_at": "2026-12-10",
+      "notes": "Grepped all 31 existing posts for '17+', 'age rating' and the word 'rated': zero matches anywhere, including the three posts published since this entry's original 2026-12-07 check (block-blast-vs-block-blast-plus, can-you-rotate-pieces-block-puzzle, can-you-win-real-money-block-puzzle-games — none mentions age ratings). best-block-puzzle-games-for-kids-family covers ad formats, permissions, chat features and data use to check across games in general (its paragraph starting 'Check whether the app includes any chat, friend messaging...') but never discusses age ratings or Block Blast's rating specifically. is-dhamaka-blocks-free-safe-offline and block-puzzle-games-no-ads cover Dhamaka Blocks' own cost, safety and ad model, not any age-rating question for any game. Topic is distinct; the new post links to all three."
     }
   }
 ]
